@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademi Sahsiah - My Hero Journey</title>
+    <!-- Tailwind CSS untuk Reka Bentuk Moden & Responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikonografi Premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        spaceDark: '#0b1329',
+                        spaceVoid: '#0f172a',
+                        heroYellow: '#facc15',
+                        heroCyan: '#22d3ee',
+                        heroPink: '#ec4899',
+                        heroCard: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            transition: font-size 0.2s ease, background-color 0.3s ease;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1329;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22d3ee;
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+        }
+        .yellow-glow {
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+        }
+        .pink-glow {
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast .bg-heroCard,
+        .high-contrast .bg-slate-900,
+        .high-contrast .bg-slate-800,
+        .high-contrast .bg-spaceDark {
+            background-color: #111111 !important;
+            border-color: #ffffff !important;
+        }
+        .high-contrast text,
+        .high-contrast span,
+        .high-contrast p,
+        .high-contrast h1,
+        .high-contrast h2,
+        .high-contrast h3,
+        .high-contrast h4 {
+            color: #ffffff !important;
+            text-shadow: none !important;
+        }
+        .high-contrast .text-heroYellow,
+        .high-contrast .text-heroCyan,
+        .high-contrast .text-heroPink {
+            color: #ffff00 !important;
+        }
+        /* Custom highlight for interactive game items */
+        .game-item-glow {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+            border: 2px solid rgba(34, 211, 238, 0.5);
+        }
+        .game-item-glow:hover {
+            box-shadow: 0 0 25px rgba(250, 204, 21, 0.6);
+            border-color: #facc15;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body id="main-body" class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-900 text-base">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="bg-spaceDark border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Tajuk -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-yellow-500 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-rocket animate-pulse"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-heroCyan font-bold">AKADEMI SAHSIAH DIGITAL</span>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                            MY HERO JOURNEY <span class="hidden md:inline text-xs bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-heroYellow">MISI PENYELAMAT</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Accessibility & Inclusivity Controls -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <div class="flex items-center bg-slate-800 rounded-lg border border-slate-700 p-1">
+                        <button onclick="adjustTextSize('down')" class="px-2.5 py-1 text-xs font-bold text-slate-400 hover:text-white transition" title="Kecilkan Teks">A-</button>
+                        <span class="text-[10px] text-slate-500 font-semibold px-1">Saiz</span>
+                        <button onclick="adjustTextSize('up')" class="px-2.5 py-1 text-xs font-bold text-slate-400 hover:text-white transition" title="Besarkan Teks">A+</button>
+                    </div>
+
+                    <button onclick="toggleHighContrast()" class="p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 hover:text-heroYellow transition" title="Mod Kontras Tinggi">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+
+                    <button onclick="toggleGlobalAudio()" id="btn-audio-guide" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-heroYellow text-white px-3 py-2 rounded-lg transition-all duration-300 group" title="Bantuan Audio (Pembaca Skrin)">
+                        <i class="fa-solid fa-volume-high text-heroYellow group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-semibold hidden sm:inline">Audio: <span id="status-audio" class="text-red-400 font-bold">OFF</span></span>
+                    </button>
+
+                    <button onclick="openTeacherSettings()" class="p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 hover:text-heroCyan transition" title="Tetapan Guru">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+       
+        <!-- Tab Switcher Navigation -->
+        <nav class="bg-slate-900/80 border-t border-slate-800/50 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                <div class="flex space-x-1 py-2 overflow-x-auto scrollbar-none">
+                    <button onclick="switchTab('home')" id="tab-home" class="tab-btn active px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 bg-heroYellow text-slate-950 font-bold shadow-md shadow-yellow-500/10 shrink-0">
+                        <i class="fa-solid fa-house"></i> Utama
+                    </button>
+                    <button onclick="switchTab('bacaan')" id="tab-bacaan" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">
+                        <i class="fa-solid fa-book-open"></i> Hub Bacaan Digital
+                    </button>
+                    <button onclick="switchTab('multimedia')" id="tab-multimedia" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">
+                        <i class="fa-solid fa-circle-play"></i> Hub Multimedia
+                    </button>
+                    <button onclick="switchTab('gamifikasi')" id="tab-gamifikasi" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">
+                        <i class="fa-solid fa-gamepad"></i> Zon 6 Misi Sahsiah
+                    </button>
+                    <button onclick="switchTab('ganjaran')" id="tab-ganjaran" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800 shrink-0">
+                        <i class="fa-solid fa-trophy"></i> Leaderboard &amp; Forum
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- REGISTRATION SECTION (SHOWS IF PROFILE NOT FILLED) -->
+        <section id="registration-section" class="hidden max-w-lg mx-auto bg-heroCard border border-slate-700 p-8 rounded-2xl space-y-6 shadow-2xl animate-fade-in">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center text-heroYellow text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <h3 class="text-2xl font-black text-white">Daftar Ejen Sahsiah</h3>
+                <p class="text-xs text-slate-400 mt-1">Sila lengkapkan profil ejen anda untuk memulakan pengembaraan!</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5">Nama Penuh Murid:</label>
+                    <input type="text" id="reg-name" placeholder="Masukkan nama penuh anda..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-heroYellow transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5">ID / Kelas:</label>
+                    <select id="reg-class" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-heroYellow transition">
+                        <option value="">-- Pilih Kelas Anda --</option>
+                        <option value="1 Perdana">1 Perdana</option>
+                        <option value="2 Perdana">2 Perdana</option>
+                        <option value="3 Perdana">3 Perdana</option>
+                        <option value="4 Perdana">4 Perdana</option>
+                        <option value="5 Perdana">5 Perdana</option>
+                        <option value="6 Perdana">6 Perdana</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-2">Pilih Karakter Ejen:</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectRegAvatar('prihatin')" id="reg-av-prihatin" class="reg-av-btn p-3 border border-slate-800 rounded-xl hover:border-heroPink/50 transition flex flex-col items-center text-center space-y-1.5 bg-slate-800/20">
+                            <span class="text-2xl text-heroPink"><i class="fa-solid fa-heart"></i></span>
+                            <span class="font-bold text-xs text-white">Ejen Prihatin</span>
+                        </button>
+                        <button onclick="selectRegAvatar('amanah')" id="reg-av-amanah" class="reg-av-btn p-3 border border-slate-800 rounded-xl hover:border-heroCyan/50 transition flex flex-col items-center text-center space-y-1.5 bg-slate-800/20">
+                            <span class="text-2xl text-heroCyan"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span class="font-bold text-xs text-white">Ejen Amanah</span>
+                        </button>
+                        <button onclick="selectRegAvatar('bestari')" id="reg-av-bestari" class="reg-av-btn p-3 border border-slate-800 rounded-xl hover:border-heroYellow/50 transition flex flex-col items-center text-center space-y-1.5 bg-slate-800/20">
+                            <span class="text-2xl text-heroYellow"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="font-bold text-xs text-white">Ejen Bestari</span>
+                        </button>
+                        <button onclick="selectRegAvatar('disiplin')" id="reg-av-disiplin" class="reg-av-btn p-3 border border-slate-800 rounded-xl hover:border-indigo-400/50 transition flex flex-col items-center text-center space-y-1.5 bg-slate-800/20">
+                            <span class="text-2xl text-indigo-400"><i class="fa-solid fa-business-time"></i></span>
+                            <span class="font-bold text-xs text-white">Ejen Disiplin</span>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="saveRegistrationProfile()" class="w-full bg-heroYellow hover:bg-yellow-500 text-slate-950 font-black py-3 rounded-xl text-sm transition shadow-lg transform hover:scale-[1.02]">
+                    Aktifkan Pasport Ejen
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 1: HOME (UTAMA) -->
+        <section id="content-home" class="tab-content block space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-r from-spaceDark to-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-10 overflow-hidden shadow-2xl">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+               
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-2 space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-full">
+                            <span class="w-2.5 h-2.5 rounded-full bg-heroYellow animate-ping"></span>
+                            <span class="text-xs text-heroYellow font-bold uppercase tracking-wider">Inovasi Ganjaran Sahsiah Digital</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                            Bina Sahsiah Cemerlang, Jadi <span class="text-heroYellow yellow-glow">Wira Sekolah!</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Selamat datang ke platform **Akademi Sahsiah**. Jom laksanakan misi sahsiah mulia, kumpul bintang merit kebajikan, dan jadikan diri anda adiwira sekolah yang berdisiplin tinggi!
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchTab('gamifikasi')" class="bg-heroYellow hover:bg-yellow-500 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all duration-300 flex items-center gap-2 shadow-lg shadow-yellow-500/10 transform hover:scale-105">
+                                Mulakan 6 Misi Sahsiah <i class="fa-solid fa-gamepad"></i>
+                            </button>
+                            <button onclick="speakPageIntroduction()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-5 py-3 rounded-xl transition-all duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high text-heroCyan"></i> Dengar Pengenalan
+                            </button>
+                        </div>
+                    </div>
+                   
+                    <!-- Interactive Mascot & Profile Widget -->
+                    <div class="bg-slate-800/50 border border-slate-700/60 p-6 rounded-2xl flex flex-col items-center text-center shadow-lg backdrop-blur-sm relative">
+                        <div id="mascot-svg-wrapper" class="w-32 h-32 mb-4 animate-float cursor-pointer" onclick="playMascotEncouragement()">
+                            <!-- Mascot SVG will be loaded here -->
+                        </div>
+                        <h4 id="mascot-name" class="text-lg font-bold text-white">Kapten Prihatin</h4>
+                        <p id="mascot-dialogue" class="text-xs text-slate-400 mt-1 mb-4 italic">"Klik saya untuk kata-kata perangsang harian!"</p>
+                        <div class="w-full grid grid-cols-2 gap-2">
+                            <button onclick="playMascotEncouragement()" class="bg-slate-700/80 hover:bg-slate-600 hover:text-heroYellow text-slate-200 text-xs py-2 rounded-lg font-semibold transition-all">
+                                <i class="fa-solid fa-comment-dots mr-1"></i> Sapa Ejen
+                            </button>
+                            <button onclick="triggerResetProfile()" class="bg-slate-700/80 hover:bg-slate-600 hover:text-heroCyan text-slate-200 text-xs py-2 rounded-lg font-semibold transition-all">
+                                <i class="fa-solid fa-user-gear mr-1"></i> Profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standard Kurikulum & Fokus Pembinaan -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-heroCard border border-slate-800 p-6 rounded-2xl shadow-lg hover:border-heroYellow/30 transition">
+                    <div class="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center text-heroYellow mb-4 text-xl">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Standard Kandungan</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Pembentukan sahsiah terpuji, pengukuhan disiplin positif harian, dan pembudayaan amalan murni murid di sekolah.
+                    </p>
+                </div>
+                <div class="bg-heroCard border border-slate-800 p-6 rounded-2xl shadow-lg hover:border-heroCyan/30 transition">
+                    <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-heroCyan mb-4 text-xl">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Standard Pembelajaran</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Menterjemahkan nilai menghormati guru, menepati masa, dan menjaga kebersihan darjah ke dalam bentuk tindakan fizikal terpuji.
+                    </p>
+                </div>
+                <div class="bg-heroCard border border-slate-800 p-6 rounded-2xl shadow-lg hover:border-heroPink/30 transition">
+                    <div class="w-12 h-12 rounded-lg bg-pink-500/10 flex items-center justify-center text-heroPink mb-4 text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Pemberian Merit</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Merekod ganjaran merit wira secara berterusan ke dalam spreadsheet pusat untuk memantau peningkatan kendiri sahsiah murid.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Daily Good Deed Interactive Check-in Area -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-heroYellow"></i> Zon Check-In Amalan Baik
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Ketik amalan sahsiah yang anda amalkan hari ini untuk kumpul merit bintang wira!</p>
+                    </div>
+                    <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-2">
+                        <span class="text-xs text-slate-400 font-semibold">Merit Terkumpul:</span>
+                        <span id="home-stars-count" class="text-lg font-black text-heroYellow flex items-center gap-1">
+                            <i class="fa-solid fa-star animate-spin" style="animation-duration: 4s"></i> <span>0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="performDailyDeed('Hormat Guru', 10, 'Menghormati guru membawa keberkatan ilmu. Sapa mesra guru anda!')" class="deed-btn flex flex-col items-center justify-center p-4 bg-slate-800/50 hover:bg-slate-850 border border-slate-700/50 hover:border-heroYellow rounded-xl text-center group transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="w-12 h-12 rounded-full bg-slate-700/50 flex items-center justify-center text-heroYellow mb-3 text-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </span>
+                        <span class="text-sm font-semibold text-white">Hormat Guru</span>
+                        <span class="text-xs text-heroCyan mt-1 font-bold">+10 Merit</span>
+                    </button>
+                    <button onclick="performDailyDeed('Menepati Masa', 15, 'Ejen disiplin hadir sebelum loceng berbunyi. Syabas!')" class="deed-btn flex flex-col items-center justify-center p-4 bg-slate-800/50 hover:bg-slate-850 border border-slate-700/50 hover:border-heroYellow rounded-xl text-center group transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="w-12 h-12 rounded-full bg-slate-700/50 flex items-center justify-center text-heroYellow mb-3 text-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-clock"></i>
+                        </span>
+                        <span class="text-sm font-semibold text-white">Menepati Masa</span>
+                        <span class="text-xs text-heroCyan mt-1 font-bold">+15 Merit</span>
+                    </button>
+                    <button onclick="performDailyDeed('Menolong Rakan', 10, 'Membantu rakan memupuk ukhuwah sahsiah yang baik.')" class="deed-btn flex flex-col items-center justify-center p-4 bg-slate-800/50 hover:bg-slate-850 border border-slate-700/50 hover:border-heroYellow rounded-xl text-center group transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="w-12 h-12 rounded-full bg-slate-700/50 flex items-center justify-center text-heroYellow mb-3 text-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-group"></i>
+                        </span>
+                        <span class="text-sm font-semibold text-white">Menolong Rakan</span>
+                        <span class="text-xs text-heroCyan mt-1 font-bold">+10 Merit</span>
+                    </button>
+                    <button onclick="performDailyDeed('Kemas Kelas', 20, 'Kelas yang bersih meningkatkan keselesaan belajar kita.')" class="deed-btn flex flex-col items-center justify-center p-4 bg-slate-800/50 hover:bg-slate-850 border border-slate-700/50 hover:border-heroYellow rounded-xl text-center group transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="w-12 h-12 rounded-full bg-slate-700/50 flex items-center justify-center text-heroYellow mb-3 text-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-broom"></i>
+                        </span>
+                        <span class="text-sm font-semibold text-white">Kemas Kelas</span>
+                        <span class="text-xs text-heroCyan mt-1 font-bold">+20 Merit</span>
+                    </button>
+                </div>
+               
+                <!-- Feedback Box -->
+                <div id="deed-feedback" class="mt-4 p-4 bg-slate-800/60 border border-slate-700 rounded-xl text-sm text-slate-200 flex items-center gap-3 hidden animate-fade-in">
+                    <span class="text-2xl"><i class="fa-solid fa-wand-magic-sparkles text-heroYellow animate-pulse"></i></span>
+                    <p id="deed-feedback-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: HUB BACAAN DIGITAL (E-BOOK KOMIK BERSUARA) -->
+        <section id="content-bacaan" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-heroYellow"></i> Hub Bacaan Digital
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Komik e-book interaktif bersuara untuk menanam adab dan amalan disiplin sekolah.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="speakEbookContent()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-volume-high text-heroCyan"></i> Baca Semua Halaman
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 flex flex-col items-center shadow-xl">
+                <!-- Slide Frame -->
+                <div class="w-full max-w-4xl bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 min-h-[380px]">
+                    <!-- Left: Graphic / SVG Scene -->
+                    <div class="bg-slate-950 p-8 flex items-center justify-center relative min-h-[250px] md:min-h-auto">
+                        <div id="ebook-graphic-container" class="w-48 h-48 flex items-center justify-center transition-all duration-300">
+                            <!-- SVG will be loaded here -->
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-slate-900/80 px-2.5 py-1 rounded text-[10px] uppercase font-bold text-heroCyan tracking-wider border border-slate-800">
+                            Ilustrasi Ejen Sahsiah
+                        </div>
+                    </div>
+                   
+                    <!-- Right: Text Story & Reading Controls -->
+                    <div class="p-8 flex flex-col justify-between space-y-6">
+                        <div>
+                            <span id="ebook-slide-num" class="text-xs font-extrabold text-heroYellow uppercase tracking-widest">MISI 1 / 4</span>
+                            <h3 id="ebook-title" class="text-xl font-bold text-white mt-2 mb-4">Adab Bertemu Guru</h3>
+                            <p id="ebook-story-text" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                Suatu hari, Ejen Sahsiah terserempak dengan Cikgu Aminah di koridor sekolah. Ejen tersenyum, memberi salam dengan sopan, dan menyapa mesra gurunya.
+                            </p>
+                        </div>
+                       
+                        <div class="space-y-4">
+                            <button onclick="speakCurrentSlide()" class="w-full bg-slate-700 hover:bg-slate-600 hover:text-heroYellow text-white text-xs py-2.5 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 border border-slate-600">
+                                <i class="fa-solid fa-play-circle text-heroCyan"></i> Dengar Audio Halaman
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Navigation -->
+                <div class="flex items-center gap-6 mt-6">
+                    <button id="btn-prev-ebook" onclick="prevEbookSlide()" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <span class="text-sm text-slate-400 font-semibold" id="ebook-indicator">Halaman 1 dari 4</span>
+                    <button id="btn-next-ebook" onclick="nextEbookSlide()" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: HUB MULTIMEDIA (SIMULASI ANIMASI BERSUARA) -->
+        <section id="content-multimedia" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-circle-play text-heroYellow"></i> Hub Multimedia &amp; Simulasi Animasi
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Simulasi interaktif dengan kawalan sari kata (CC) &amp; deskripsi audio inklusif.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- HTML5 Canvas Animated Video Simulation -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl relative">
+                        <div class="aspect-video bg-slate-950 flex flex-col items-center justify-center relative group">
+                            <!-- Simulated Animation Screen -->
+                            <canvas id="video-canvas" class="w-full h-full bg-slate-950"></canvas>
+                            <!-- Subtitles -->
+                            <div id="video-caption-box" class="absolute bottom-6 left-6 right-6 bg-slate-900/95 border border-slate-700 px-4 py-2.5 rounded-xl text-center text-xs sm:text-sm font-semibold text-white pointer-events-none transition">
+                                Klik butang 'Main' di bawah untuk memulakan simulasi video.
+                            </div>
+                            <!-- Big Play Overlay -->
+                            <div id="video-overlay" class="absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center transition-all duration-300">
+                                <button onclick="playVideoSimulation()" class="w-20 h-20 rounded-full bg-heroYellow text-slate-950 flex items-center justify-center text-3xl font-black shadow-lg shadow-yellow-500/20 hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-1.5"></i>
+                                </button>
+                                <span class="text-xs text-slate-400 mt-3 font-semibold">Tonton Misi Kebersihan Wira</span>
+                            </div>
+                        </div>
+
+                        <!-- Video Controls Panel -->
+                        <div class="bg-slate-900 px-4 py-3 border-t border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <button onclick="toggleVideoPlayback()" class="text-white hover:text-heroYellow transition-colors text-lg" id="btn-video-play">
+                                    <i class="fa-solid fa-play" id="btn-video-play-icon"></i>
+                                </button>
+                                <span class="text-xs text-slate-400 font-mono" id="video-timer">00:00 / 00:15</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleClosedCaptions()" id="btn-cc-toggle" class="bg-heroCyan/20 text-heroCyan px-2.5 py-1 rounded text-xs font-bold border border-heroCyan/30 transition">
+                                    CC (Sari Kata)
+                                </button>
+                                <button onclick="playAudioDescription()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded text-xs font-bold border border-slate-700 flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-ear-listen text-heroYellow"></i> Deskripsi Audio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Sound Therapy & Info -->
+                <div class="space-y-6">
+                    <div class="bg-heroCard border border-slate-800 p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-music text-heroYellow animate-pulse"></i> Gelombang Terapi Minda
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-4">Muzik terapi perlahan menggunakan sintesis bunyi untuk meningkatkan tumpuan dan menenangkan emosi murid (sangat sesuai untuk murid ADHD/Autisme).</p>
+                       
+                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span id="therapy-icon-container" class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-heroCyan">
+                                    <i class="fa-solid fa-spa"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Minda Tenang Ejen</h4>
+                                    <span id="therapy-status-text" class="text-[10px] text-slate-500">Dimatikan</span>
+                                </div>
+                            </div>
+                            <button onclick="toggleTherapyAudio()" id="btn-therapy-play" class="w-10 h-10 rounded-full bg-heroCyan text-slate-950 flex items-center justify-center text-sm font-bold hover:scale-105 transition-transform shadow">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: HUB GAMIFIKASI (ZON 6 MISI SAHSIAH) -->
+        <section id="content-gamifikasi" class="tab-content hidden space-y-8 animate-fade-in">
+            <!-- Grid Menu Selection -->
+            <div id="misi-selector" class="space-y-6">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <h2 class="text-3xl font-black text-white flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-heroYellow animate-pulse"></i> Hub Gamifikasi Misi Sahsiah
+                    </h2>
+                    <p class="text-sm text-slate-400">Pilih zon misi untuk dimainkan. Kumpul merit bintang wira dan imbas QR Code di penghujung setiap misi.</p>
+                </div>
+               
+                <!-- Grid of 6 Mission Zones -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Misi 1 -->
+                    <button onclick="launchMission(1)" class="bg-heroCard border border-slate-800 hover:border-heroYellow/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-yellow-500/15 flex items-center justify-center text-heroYellow text-lg group-hover:scale-110 transition"><i class="fa-solid fa-tower-broadcast"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 1: Radar Kehadiran</h3>
+                            <p class="text-xs text-slate-400">Radar mengesan pintu pagar sekolah! Jom bersiap pagi dengan cepat dan hadir awal.</p>
+                        </div>
+                        <span class="text-xs font-bold text-heroYellow mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                    <!-- Misi 2 -->
+                    <button onclick="launchMission(2)" class="bg-heroCard border border-slate-800 hover:border-heroCyan/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center text-heroCyan text-lg group-hover:scale-110 transition"><i class="fa-solid fa-bolt"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 2: Aksi Kilat</h3>
+                            <p class="text-xs text-slate-400">Siapkan buku latihan dan kotak pensel dengan pantas untuk dihantar kepada cikgu.</p>
+                        </div>
+                        <span class="text-xs font-bold text-heroCyan mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                    <!-- Misi 3 -->
+                    <button onclick="launchMission(3)" class="bg-heroCard border border-slate-800 hover:border-green-500/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400 text-lg group-hover:scale-110 transition"><i class="fa-solid fa-trash-can"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 3: Operasi Sifar Sampah</h3>
+                            <p class="text-xs text-slate-400">Bersihkan lapisan habuk digital yang mengotori kelas demi keselesaan belajar.</p>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400 mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                    <!-- Misi 4 -->
+                    <button onclick="launchMission(4)" class="bg-heroCard border border-slate-800 hover:border-heroPink/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-pink-500/15 flex items-center justify-center text-heroPink text-lg group-hover:scale-110 transition"><i class="fa-solid fa-user-group"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 4: Bantuan Rakan</h3>
+                            <p class="text-xs text-slate-400">Pinjamkan pensel kepada rakan sekelas yang menangis dan gembirakan hatinya.</p>
+                        </div>
+                        <span class="text-xs font-bold text-heroPink mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                    <!-- Misi 5 -->
+                    <button onclick="launchMission(5)" class="bg-heroCard border border-slate-800 hover:border-indigo-500/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-indigo-500/15 flex items-center justify-center text-indigo-400 text-lg group-hover:scale-110 transition"><i class="fa-solid fa-user-shield"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 5: Penyelamat Rahsia</h3>
+                            <p class="text-xs text-slate-400">Bantu mengemas meja guru dengan menyusun buku dan pemadam yang berselerak.</p>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-400 mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                    <!-- Misi 6 -->
+                    <button onclick="launchMission(6)" class="bg-heroCard border border-slate-800 hover:border-purple-500/50 p-6 rounded-2xl flex flex-col justify-between text-left group transition duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-3">
+                            <span class="w-10 h-10 rounded-lg bg-purple-500/15 flex items-center justify-center text-purple-400 text-lg group-hover:scale-110 transition"><i class="fa-solid fa-eye"></i></span>
+                            <h3 class="font-bold text-white text-lg">Misi 6: Kawalan I.R.I.S.</h3>
+                            <p class="text-xs text-slate-400">Latih fokus anda dan cegah gangguan mengusik rakan di dalam kelas.</p>
+                        </div>
+                        <span class="text-xs font-bold text-purple-400 mt-4 flex items-center gap-1">Pilih Misi <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Mission Arena Panel -->
+            <div id="game-arena" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 max-w-4xl mx-auto shadow-2xl relative">
+                <!-- Close/Exit Button -->
+                <button onclick="exitMission()" class="absolute top-4 right-4 text-slate-500 hover:text-white transition text-lg p-2 rounded-full hover:bg-slate-850">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Mission Header -->
+                <div class="border-b border-slate-800 pb-4 mb-6">
+                    <span id="mission-badge" class="text-xs font-extrabold uppercase tracking-widest text-heroCyan">ZON MISI 1</span>
+                    <h3 id="mission-title" class="text-2xl font-black text-white mt-1">Nama Misi</h3>
+                    <p id="mission-objective" class="text-xs text-slate-400 mt-1">Objektif misi anda...</p>
+                </div>
+
+                <!-- Three Click Phase Container -->
+                <div class="space-y-6">
+                    <!-- PHASE 1: INPUT VIEW -->
+                    <div id="game-phase-input" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <!-- Visual Scene Box -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex items-center justify-center aspect-video" id="input-visual-container">
+                                <!-- Dynamic input graphic will go here -->
+                            </div>
+                            <!-- Narration & Instructions -->
+                            <div class="space-y-5">
+                                <div class="bg-slate-850 border border-slate-700/50 p-4 rounded-xl space-y-2">
+                                    <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                        <i class="fa-solid fa-ear-listen text-heroYellow animate-bounce"></i> Taklimat Ejen (Audio)
+                                    </h4>
+                                    <p id="input-narration-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed italic">
+                                        "Klik butang pembicara di bawah untuk mendengar arahan taklimat misi anda."
+                                    </p>
+                                </div>
+                               
+                                <div class="flex gap-4">
+                                    <button id="btn-play-taklimat" onclick="playTaklimatAudio()" class="flex-1 bg-slate-800 hover:bg-slate-750 border border-slate-700 text-white font-extrabold py-3.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow">
+                                        <i class="fa-solid fa-volume-high text-heroYellow text-sm"></i> <span>🔊 Dengar Taklimat</span>
+                                    </button>
+                                    <button id="btn-start-misi" onclick="transitionToProcess()" class="flex-1 bg-heroYellow hover:bg-yellow-500 text-slate-950 font-black py-3.5 rounded-xl text-xs transition shadow-lg transform scale-95 opacity-55 cursor-not-allowed" disabled>
+                                        Mula Misi [ Klik 1 ]
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PHASE 2: PROCESS VIEW -->
+                    <div id="game-phase-process" class="hidden space-y-6">
+                        <div class="text-center mb-2">
+                            <h4 id="process-game-name" class="text-lg font-bold text-white">Nama Mini Game</h4>
+                            <p id="process-instructions" class="text-xs text-slate-400 mt-1">Ketik objek/butang yang bersesuaian...</p>
+                        </div>
+                       
+                        <!-- Interactive Play Field Container -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 min-h-[300px] flex items-center justify-center relative overflow-hidden" id="process-play-field">
+                            <!-- Interactive game mechanics injected dynamically here -->
+                        </div>
+
+                        <!-- Reset / Lock Alert (For Game 6) -->
+                        <div id="process-lock-overlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center space-y-4 text-center z-40 p-6">
+                            <div id="relax-circle" class="w-24 h-24 rounded-full bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center animate-ping">
+                                <i class="fa-solid fa-spa text-heroCyan text-3xl"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-white">Amaran Gangguan!</h4>
+                            <p class="text-sm text-slate-300 max-w-sm">Sila bertenang, letak tangan di atas meja, tarik nafas dalam-dalam...</p>
+                            <span class="text-xs text-slate-500 font-semibold" id="lock-countdown">Kembali dalam 3 saat</span>
+                        </div>
+                    </div>
+
+                    <!-- PHASE 3: OUTPUT VIEW -->
+                    <div id="game-phase-output" class="hidden space-y-6">
+                        <div class="text-center max-w-lg mx-auto mb-4">
+                            <h4 class="text-xs font-extrabold uppercase tracking-widest text-heroYellow mb-1">Penilaian Ejen</h4>
+                            <h3 id="output-question" class="text-lg font-bold text-white">Soalan Refleksi/Kuiz...</h3>
+                        </div>
+
+                        <!-- Quiz Options (dyslexia friendly, easy visual clicks) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto" id="output-choices-container">
+                            <!-- Choice A -->
+                            <button onclick="submitOutputAnswer('A')" class="p-6 bg-slate-850 hover:bg-slate-800 border border-slate-700 hover:border-red-500 rounded-2xl flex flex-col items-center text-center space-y-3 transition transform hover:-translate-y-0.5 group">
+                                <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center group-hover:scale-105 transition" id="visual-choice-A">
+                                    <!-- Option A Visual icon -->
+                                </div>
+                                <span id="text-choice-A" class="font-bold text-sm text-slate-200">Pilihan A</span>
+                            </button>
+                            <!-- Choice B -->
+                            <button onclick="submitOutputAnswer('B')" class="p-6 bg-slate-850 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl flex flex-col items-center text-center space-y-3 transition transform hover:-translate-y-0.5 group">
+                                <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center group-hover:scale-105 transition" id="visual-choice-B">
+                                    <!-- Option B Visual icon -->
+                                </div>
+                                <span id="text-choice-B" class="font-bold text-sm text-slate-200">Pilihan B</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUCCESS ANIMATION & QR CODE STAMP VIEW -->
+                    <div id="game-phase-success" class="hidden space-y-6 text-center py-6 relative overflow-hidden">
+                        <!-- Holographic/Animated particles canvas backdrop -->
+                        <div class="max-w-md mx-auto bg-slate-950 border border-slate-800 p-8 rounded-2xl shadow-inner flex flex-col items-center space-y-5 relative">
+                            <!-- Scanning Animation overlay -->
+                            <div id="qr-radar-overlay" class="absolute inset-0 pointer-events-none rounded-2xl border-4 border-transparent z-10 transition-all duration-300"></div>
+
+                            <span class="text-5xl animate-bounce">🏆</span>
+                            <h4 class="text-xl font-black text-white">Misi Berjaya Diseleksikan!</h4>
+                            <p class="text-xs text-slate-400">Merit sebanyak **+20 Bintang** telah dikemas kini ke Google Sheets secara real-time.</p>
+                           
+                            <!-- Digital Ejen QR Code Stamp Mock Canvas -->
+                            <div class="relative w-48 h-48 bg-white p-4 rounded-xl shadow-lg border border-slate-200 flex items-center justify-center overflow-hidden">
+                                <canvas id="qr-stamp-canvas" class="w-full h-full"></canvas>
+                                <!-- Interactive scan indicator -->
+                                <div class="absolute left-0 right-0 h-1 bg-cyan-500 shadow-[0_0_8px_#22d3ee] animate-pulse" id="qr-scan-line" style="top: 0"></div>
+                            </div>
+                           
+                            <span class="text-[10px] text-heroYellow font-extrabold tracking-widest uppercase">ID Ejen Sahsiah Terdaftar</span>
+                            
+                            <!-- Visual Penunjuk Sinkronisasi Skor -->
+                            <div id="sync-status" class="w-full text-[11px] font-semibold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 bg-slate-900/40 text-slate-400 border border-slate-800">
+                                <i class="fa-solid fa-spinner fa-spin text-heroCyan"></i> Menyegerakkan skor ke Google Sheets...
+                            </div>
+
+                            <button onclick="exitMission()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">
+                                Selesai &amp; Kembali ke Hub Misi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: LEADERBOARD & FORUM DISKUSI -->
+        <section id="content-ganjaran" class="tab-content hidden space-y-8 animate-fade-in">
+            <!-- Real-Time Leaderboard -->
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
+                <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-ranking-star text-heroYellow"></i> Carta Kedudukan Ejen Sahsiah (Real-Time)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Keputusan kedudukan merit murid sekolah secara langsung yang disegerakkan dengan Google Sheets.</p>
+                    </div>
+                    <button onclick="fetchLeaderboardData()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i> Segar Semula
+                    </button>
+                </div>
+
+                <!-- Top 3 Podium Cards -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 mb-8 items-end max-w-2xl mx-auto text-center">
+                    <!-- 2nd Place -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center space-y-2 h-44 sm:h-48 relative">
+                        <div class="absolute -top-3 w-8 h-8 rounded-full bg-slate-400 text-slate-950 flex items-center justify-center font-bold text-sm border-2 border-slate-900">2</div>
+                        <div class="text-2xl sm:text-3xl text-slate-400"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="font-semibold text-xs sm:text-sm text-white truncate max-w-full" id="podium-2-name">-</div>
+                        <div class="text-heroYellow font-bold text-xs"><span id="podium-2-score">0</span> <i class="fa-solid fa-star text-[10px]"></i></div>
+                    </div>
+                    <!-- 1st Place -->
+                    <div class="bg-gradient-to-t from-slate-800/80 to-slate-800/40 border border-heroYellow/30 rounded-xl p-3 sm:p-5 flex flex-col items-center justify-center space-y-2 h-52 sm:h-56 relative shadow-lg shadow-yellow-500/5">
+                        <div class="absolute -top-4 w-10 h-10 rounded-full bg-heroYellow text-slate-950 flex items-center justify-center font-bold text-base border-2 border-slate-900 animate-bounce">1</div>
+                        <div class="text-3xl sm:text-4xl text-heroYellow"><i class="fa-solid fa-user-astronaut animate-pulse"></i></div>
+                        <div class="font-bold text-sm text-white truncate max-w-full" id="podium-1-name">-</div>
+                        <div class="text-heroYellow font-extrabold text-xs sm:text-sm"><span id="podium-1-score">0</span> <i class="fa-solid fa-star text-[10px]"></i></div>
+                    </div>
+                    <!-- 3rd Place -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center space-y-2 h-40 sm:h-44 relative">
+                        <div class="absolute -top-3 w-8 h-8 rounded-full bg-amber-600 text-slate-950 flex items-center justify-center font-bold text-sm border-2 border-slate-900">3</div>
+                        <div class="text-2xl sm:text-3xl text-amber-600"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="font-semibold text-xs sm:text-sm text-white truncate max-w-full" id="podium-3-name">-</div>
+                        <div class="text-heroYellow font-bold text-xs"><span id="podium-3-score">0</span> <i class="fa-solid fa-star text-[10px]"></i></div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Table/List -->
+                <div class="space-y-3" id="leaderboard-list">
+                    <!-- Dynamically populated rank list -->
+                </div>
+            </div>
+
+            <!-- Peti Amalan Baik (Forum Diskusi) -->
+            <div class="bg-heroCard border border-slate-800 p-6 rounded-2xl shadow-lg">
+                <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-heroCyan"></i> Forum: Peti Amalan Baik Murid
+                </h3>
+                <p class="text-xs text-slate-400 mb-6">Kongsi laporan kebaikan amalan anda hari ini untuk pengesahan &amp; tatapan rakan!</p>
+               
+                <!-- Add Post Box -->
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-4 mb-6">
+                    <textarea id="forum-input" placeholder="Tulis amalan murni anda hari ini (Contoh: Saya membantu cikgu membawa buku rujukan sains ke meja bilik guru. Cikgu sangat gembira!)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-heroYellow transition" rows="2"></textarea>
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <button onclick="simulateVoiceRecord()" id="btn-voice-record" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300 flex items-center gap-2 border border-slate-700 transition">
+                            <i class="fa-solid fa-microphone text-heroPink animate-pulse" id="icon-mic"></i> <span id="text-mic">Sumbang Suara (Inklusif)</span>
+                        </button>
+                        <button onclick="submitForumPost()" class="bg-heroCyan hover:bg-cyan-500 text-slate-950 text-xs font-black px-4 py-2 rounded-lg transition shadow">
+                            Hantar Amalan Baik (+5 Merit)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Posts Feed -->
+                <div class="space-y-4 max-h-[300px] overflow-y-auto pr-2" id="forum-posts-container">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TEACHER SETTINGS MODAL / SECTION -->
+        <section id="teacher-settings-section" class="hidden max-w-2xl mx-auto bg-heroCard border border-slate-700 p-8 rounded-2xl space-y-6 shadow-2xl animate-fade-in relative">
+            <button onclick="closeTeacherSettings()" class="absolute top-4 right-4 text-slate-500 hover:text-white transition text-lg p-2 rounded-full hover:bg-slate-850">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <h3 class="text-2xl font-black text-white flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-tie text-heroCyan"></i> Tetapan Penyegerakan Guru B&amp;K
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Konfigurasikan pautan Google Sheets Web App anda untuk pengesahan skor murid.</p>
+            </div>
+            
+            <div class="space-y-4 bg-slate-900 border border-slate-800 p-6 rounded-xl">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5">Google Apps Script Web App URL:</label>
+                    <input type="text" id="teacher-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-heroCyan transition">
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="saveTeacherSettings()" class="flex-1 bg-heroCyan hover:bg-cyan-500 text-slate-950 font-black py-2.5 rounded-lg text-xs transition">
+                        Simpan URL Apps Script
+                    </button>
+                    <button onclick="clearAllLocalScores()" class="bg-red-900/40 hover:bg-red-900 text-red-300 font-bold px-4 py-2.5 rounded-lg text-xs transition border border-red-800/40">
+                        Set Semula Skor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed deployment tutorial -->
+            <div class="space-y-3 text-xs text-slate-300">
+                <h4 class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-question text-heroYellow"></i> Cara Penyediaan Google Sheets (Excel) Real-Time:</h4>
+                <ol class="list-decimal list-inside space-y-1.5 bg-slate-950/60 p-4 rounded-xl border border-slate-850 leading-relaxed text-slate-400">
+                    <li>Buka Google Spreadsheet anda (contoh: SISTEM MISI PENYELAMAT SAHSIAH).</li>
+                    <li>Pergi ke **Extensions > Apps Script** di bahagian menu atas.</li>
+                    <li>Padam semua kod asal dan tampal **Kod Apps Script** yang disediakan dalam dokumentasi pelan.</li>
+                    <li>Klik butang **Save** (ikon disket), kemudian klik **Deploy > New deployment**.</li>
+                    <li>Setkan jenis deploy kepada **Web app**. Pilih akses **Execute as: Me** dan **Who has access: Anyone**.</li>
+                    <li>Klik **Deploy**, luluskan kebenaran Google Account anda, dan **Salin URL Web App** yang tertera.</li>
+                    <li>Tampalkan URL Web App tersebut ke dalam kotak teks tetapan guru di atas. Selesai!</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-spaceDark border-t border-slate-800 py-6 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>&copy; 2026 My Hero Journey. Sistem Misi Penyelamat Sahsiah Inklusif Digital.</p>
+            <p class="text-[10px] text-slate-500">Direka bentuk mesra Murid Berkeperluan Pendidikan Khas (MBPK) di sekolah rendah.</p>
+        </div>
+    </footer>
+
+    <!-- AUDIO GENERATOR & LOGIC SCRIPTS -->
+    <script>
+        // --- 1. STATE & STORAGE MANAGEMENT ---
+        let currentTab = 'home';
+        let userStars = parseInt(localStorage.getItem('userStars')) || 0;
+        let userProfile = JSON.parse(localStorage.getItem('userProfile')) || null;
+        let currentTextSize = parseInt(localStorage.getItem('textSize')) || 100;
+        let highContrast = localStorage.getItem('highContrast') === 'true';
+        let audioEnabled = localStorage.getItem('audioEnabled') === 'true';
+        let ccEnabled = true;
+        let ebookCurrentSlide = 0;
+        let leaderboardInterval = null; // Pemasa untuk kemas kini real-time
+       
+        // Apps Script configuration
+        let gasWebappUrl = localStorage.getItem('gasWebappUrl') || "";
+
+        // Game Arena state variables
+        let activeMissionId = null;
+        let currentGameState = 'input'; // 'input', 'process', 'output', 'success'
+        let hasTaklimatPlayed = false;
+        let currentDustClicks = 0;
+        let game6RotationInterval = null;
+        let game6ActiveCard = 1; // 1, 2, 3
+        let game6IsFrozen = false;
+
+        // Multimedia state variables
+        let isVideoPlaying = false;
+        let videoStartTime = 0;
+        let videoAnimationId = null;
+        const videoDuration = 15000; // 15 seconds
+        let therapyPlaying = false;
+        let audioCtx = null;
+        let therapyNodes = [];
+        let therapyInterval = null;
+
+        // Preset items list
+        const PRESET_FORUM_POSTS = [
+            { name: "Muhammad Harith", time: "10 minit lepas", text: "Saya membantu cikgu membawa buku rujukan sains ke meja bilik guru. Cikgu sangat gembira!", avatar: "amanah", likes: 4, liked: false },
+            { name: "Lim Jia Hern", time: "1 jam lepas", text: "Saya mengutip plastik makanan ringan yang bersepah di tepi padang dan membuangnya ke tong sampah.", avatar: "prihatin", likes: 8, liked: false },
+            { name: "Aisyah Sofea", time: "4 jam lepas", text: "Saya meminjamkan pensel warna kepada Sarah kerana dia tertinggal penselnya di rumah.", avatar: "bestari", likes: 12, liked: false }
+        ];
+
+        let leaderboardData = [];
+
+        // --- 2. VECTOR ASSETS (SVGS) ---
+        const MASCOT_SVGS = {
+            prihatin: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="url(#pinkGlow)" opacity="0.4"/><rect x="35" y="60" width="30" height="25" rx="10" fill="#db2777"/><rect x="40" y="65" width="20" height="15" rx="5" fill="#fbcfe8"/><circle cx="50" cy="40" r="25" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><ellipse cx="50" cy="38" rx="18" ry="12" fill="#0f172a" stroke="#db2777" stroke-width="2"/><circle cx="43" cy="38" r="2.5" fill="#22d3ee" class="animate-pulse"/><circle cx="57" cy="38" r="2.5" fill="#22d3ee" class="animate-pulse"/><path d="M47 43 Q50 45 53 43" stroke="#facc15" stroke-width="1.5" fill="none"/><circle cx="25" cy="40" r="4" fill="#db2777"/><circle cx="75" cy="40" r="4" fill="#db2777"/><defs><radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs></svg>`,
+            amanah: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="url(#cyanGlow)" opacity="0.4"/><rect x="35" y="60" width="30" height="25" rx="10" fill="#0284c7"/><rect x="42" y="65" width="16" height="15" rx="3" fill="#e0f2fe"/><circle cx="50" cy="40" r="25" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><ellipse cx="50" cy="38" rx="18" ry="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/><circle cx="43" cy="38" r="2.5" fill="#ffff00"/><circle cx="57" cy="38" r="2.5" fill="#ffff00"/><path d="M47 43 Q50 45 53 43" stroke="#22d3ee" stroke-width="1.5" fill="none"/><line x1="25" y1="40" x2="18" y2="35" stroke="#0284c7" stroke-width="3"/><circle cx="18" cy="35" r="3" fill="#22d3ee"/><line x1="75" y1="40" x2="82" y2="35" stroke="#0284c7" stroke-width="3"/><circle cx="82" cy="35" r="3" fill="#22d3ee"/><defs><radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs></svg>`,
+            bestari: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="url(#yellowGlow)" opacity="0.4"/><rect x="35" y="60" width="30" height="25" rx="10" fill="#d97706"/><circle cx="50" cy="40" r="25" fill="#fffbeb" stroke="#475569" stroke-width="3"/><ellipse cx="50" cy="38" rx="18" ry="12" fill="#0f172a" stroke="#facc15" stroke-width="2"/><circle cx="43" cy="38" r="2" fill="#facc15"/><circle cx="57" cy="38" r="2" fill="#facc15"/><path d="M47 43 Q50 46 53 43" stroke="#facc15" stroke-width="1.5" fill="none"/><polygon points="50,12 65,18 50,24 35,18" fill="#1e293b"/><defs><radialGradient id="yellowGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#facc15"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs></svg>`,
+            disiplin: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="url(#purpleGlow)" opacity="0.4"/><rect x="35" y="60" width="30" height="25" rx="10" fill="#4f46e5"/><circle cx="50" cy="40" r="25" fill="#e0e7ff" stroke="#475569" stroke-width="3"/><ellipse cx="50" cy="38" rx="18" ry="12" fill="#0f172a" stroke="#818cf8" stroke-width="2"/><circle cx="43" cy="38" r="2.5" fill="#818cf8"/><circle cx="57" cy="38" r="2.5" fill="#818cf8"/><path d="M47 43 Q50 45 53 43" stroke="#e0e7ff" stroke-width="1.5" fill="none"/><line x1="50" y1="15" x2="50" y2="9" stroke="#818cf8" stroke-width="2"/><circle cx="50" cy="9" r="2.5" fill="#facc15"/><defs><radialGradient id="purpleGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs></svg>`
+        };
+
+        const EBOOK_GRAPHICS = {
+            adab: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" rx="15" fill="#0b1329"/><circle cx="35" cy="45" r="8" fill="#fbcfe8"/><path d="M35 37 L30 25 L40 25 Z" fill="#ec4899"/><rect x="27" y="53" width="16" height="30" rx="5" fill="#db2777"/><circle cx="68" cy="48" r="8" fill="#fed7aa"/><rect x="60" y="56" width="16" height="27" rx="5" fill="#22d3ee"/></svg>`,
+            masa: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" rx="15" fill="#0b1329"/><circle cx="50" cy="50" r="16" fill="#ffffff" stroke="#facc15" stroke-width="3"/><line x1="50" y1="50" x2="50" y2="40" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="50" x2="58" y2="50" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>`,
+            tolong: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" rx="15" fill="#0b1329"/><rect x="15" y="70" width="70" height="15" fill="#047857" rx="2"/><circle cx="50" cy="45" r="10" fill="#fbcfe8"/><path d="M40 55 H60 V80 H40 Z" fill="#ec4899"/></svg>`,
+            bersih: `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" rx="15" fill="#0b1329"/><rect x="35" y="30" width="30" height="45" rx="5" fill="#0284c7"/><path d="M38 40 H62 V52 H38 Z" fill="#22d3ee"/></svg>`
+        };
+
+        const EBOOK_PAGES = [
+            { title: "Misi 1: Adab Bertemu Guru", text: "Suatu hari, Ejen Sahsiah terserempak dengan Cikgu Aminah di koridor sekolah. Ejen tersenyum, memberi salam dengan sopan, dan menyapa mesra gurunya.", pageText: "MISI 1 / 4" },
+            { title: "Misi 2: Menepati Masa", text: "Loceng sekolah berbunyi menandakan sesi perhimpunan bermula. Ejen Sahsiah dengan cergas melangkah masuk ke kelas sebelum guru tiba. Menepati masa menunjukkan disiplin wira.", pageText: "MISI 2 / 4" },
+            { title: "Misi 3: Menolong Rakan", text: "Raju terjatuh ketika bermain di padang sekolah. Tanpa membuang masa, Ejen Sahsiah berlari membantunya bangun dan memungut buku-bukunya dengan penuh ikhlas.", pageText: "MISI 3 / 4" },
+            { title: "Misi 4: Menjaga Kebersihan", text: "Melihat kertas dan botol minuman bersepah di lantai koridor, Ejen Sahsiah segera mengutipnya lalu membuangnya ke dalam tong kitar semula. Bersih itu indah!", pageText: "MISI 4 / 4" }
+        ];
+
+        const MASCOT_DIALOGUES = {
+            prihatin: [
+                "Ingat, sentiasa bantu rakan kita di sekolah!",
+                "Kebaikan yang anda tunjukkan membawa senyuman kepada semua.",
+                "Menghormati guru adalah kunci keberkatan ilmu."
+            ],
+            amanah: [
+                "Kejujuran adalah perisai paling kuat wira sahsiah!",
+                "Sentiasa berkata benar dan amanah, walaupun ia sukar.",
+                "Melaksanakan tugasan sekolah dengan penuh tanggungjawab."
+            ],
+            bestari: [
+                "Membaca jambatan ilmu angkasa lepas kita!",
+                "Sentiasa bijak mengatur masa belajar dan bermain.",
+                "Kebijaksanaan datang dari sifat rajin ingin tahu."
+            ],
+            disiplin: [
+                "Kepatuhan masa adalah kunci kejayaan masa depan kita!",
+                "Sentiasa kemas, teratur, dan patuhi peraturan sekolah.",
+                "Disiplin kendiri melahirkan ejen pemimpin wira!"
+            ]
+        };
+
+        // --- 3. SPEECH SYNTHESIS NARRATOR (MALAY) ---
+        function speakText(text, force = false) {
+            if (!audioEnabled && !force) return;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ms-MY';
+                
+                const voices = window.speechSynthesis.getVoices();
+                const msVoice = voices.find(v => v.lang.includes('ms') || v.lang.includes('id') || v.lang.includes('MY'));
+                if (msVoice) {
+                    utterance.voice = msVoice;
+                }
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- 4. ACCESSIBILITY SETTINGS ---
+        function adjustTextSize(direction) {
+            if (direction === 'up') {
+                if (currentTextSize < 130) currentTextSize += 10;
+            } else {
+                if (currentTextSize > 85) currentTextSize -= 10;
+            }
+            document.getElementById('main-body').style.fontSize = `${currentTextSize}%`;
+            localStorage.setItem('textSize', currentTextSize);
+            speakText("Saiz teks dilaraskan", true);
+        }
+
+        function toggleHighContrast() {
+            highContrast = !highContrast;
+            const body = document.getElementById('main-body');
+            if (highContrast) {
+                body.classList.add('high-contrast');
+                localStorage.setItem('highContrast', 'true');
+                speakText("Mod kontras tinggi diaktifkan", true);
+            } else {
+                body.classList.remove('high-contrast');
+                localStorage.setItem('highContrast', 'false');
+                speakText("Mod kontras tinggi dimatikan", true);
+            }
+        }
+
+        // Global audio trigger (must be called after user interaction)
+        function toggleGlobalAudio() {
+            audioEnabled = !audioEnabled;
+            const statusAudio = document.getElementById('status-audio');
+            if (audioEnabled) {
+                statusAudio.innerText = "ON";
+                statusAudio.className = "text-green-400 font-bold";
+                localStorage.setItem('audioEnabled', 'true');
+                // Play dummy chime to unlock audio context in browsers
+                playChime('click');
+                speakText("Bantuan audio diaktifkan.", true);
+            } else {
+                statusAudio.innerText = "OFF";
+                statusAudio.className = "text-red-400 font-bold";
+                localStorage.setItem('audioEnabled', 'false');
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+        }
+
+        function speakPageIntroduction() {
+            speakText("Selamat datang ke My Hero Journey. Jom mainkan 6 Misi Sahsiah untuk kumpul merit real-time!", true);
+        }
+
+        // --- 5. APP FLOW NAVIGATION ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Hide all tab screens
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            document.getElementById('registration-section').classList.add('hidden');
+            document.getElementById('teacher-settings-section').classList.add('hidden');
+
+            // Deactivate all nav buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800 shrink-0";
+            });
+
+            // If not registered, redirect to registration
+            if (!userProfile && tabId !== 'home') {
+                document.getElementById('registration-section').classList.remove('hidden');
+                speakText("Sila daftar profil anda terlebih dahulu.", true);
+                return;
+            }
+
+            // Show selected tab screen
+            const currentTabEl = document.getElementById(`content-${tabId}`);
+            if (currentTabEl) {
+                currentTabEl.classList.remove('hidden');
+                currentTabEl.classList.add('block');
+            }
+
+            // Uruskan pemasa kemas kini real-time Leaderboard
+            if (tabId === 'ganjaran') {
+                if (leaderboardInterval) clearInterval(leaderboardInterval);
+                fetchLeaderboardData(); // Ambil data serta-merta
+                leaderboardInterval = setInterval(fetchLeaderboardData, 10000); // Polling setiap 10 saat
+            } else {
+                if (leaderboardInterval) {
+                    clearInterval(leaderboardInterval);
+                    leaderboardInterval = null;
+                }
+            }
+
+            // Activate current button
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn active px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all duration-200 bg-heroYellow text-slate-950 font-bold shadow-md shadow-yellow-500/10 shrink-0";
+            }
+
+            // Stop animations
+            if (tabId !== 'multimedia') {
+                stopVideoSimulation();
+            }
+
+            let msg = "";
+            if (tabId === 'home') msg = "Utama.";
+            else if (tabId === 'bacaan') msg = "Hub Bacaan.";
+            else if (tabId === 'multimedia') msg = "Hub Multimedia.";
+            else if (tabId === 'gamifikasi') msg = "Hub 6 Misi Sahsiah.";
+            else if (tabId === 'ganjaran') msg = "Leaderboard.";
+
+            speakText(msg);
+        }
+
+        // --- 6. REGISTRATION AND PROFILE ---
+        function selectRegAvatar(avatar) {
+            document.querySelectorAll('.reg-av-btn').forEach(btn => {
+                btn.classList.remove('border-heroYellow', 'border-heroCyan', 'border-heroPink', 'border-indigo-400', 'bg-slate-800/60');
+                btn.removeAttribute('data-selected');
+            });
+            const borderColors = { prihatin: 'border-heroPink', amanah: 'border-heroCyan', bestari: 'border-heroYellow', disiplin: 'border-indigo-400' };
+            const selectedBtn = document.getElementById(`reg-av-${avatar}`);
+            if (selectedBtn) {
+                selectedBtn.classList.add(borderColors[avatar], 'bg-slate-800/60');
+                selectedBtn.setAttribute('data-selected', 'true');
+            }
+        }
+
+        function saveRegistrationProfile() {
+            const name = document.getElementById('reg-name').value.trim();
+            const classId = document.getElementById('reg-class').value;
+            const selectedBtn = document.querySelector('.reg-av-btn[data-selected="true"]');
+            
+            if (!name) {
+                speakText("Sila isi nama penuh murid.", true);
+                alert("Sila masukkan Nama Murid.");
+                return;
+            }
+            if (!classId) {
+                speakText("Sila pilih kelas.", true);
+                alert("Sila pilih Kelas.");
+                return;
+            }
+            const avatar = selectedBtn ? selectedBtn.id.replace('reg-av-', '') : 'prihatin';
+
+            userProfile = { name, classId, avatar };
+            userStars = 0; // SET SEMULA SKOR KEPADA 0 UNTUK MURID BARU
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            localStorage.setItem('userStars', userStars);
+            updateStarsUI();
+
+            document.getElementById('registration-section').classList.add('hidden');
+            switchTab('home');
+            renderProfileDetails();
+            speakText("Pendaftaran berjaya. Selamat datang ejen " + name, true);
+        }
+
+        function renderProfileDetails() {
+            if (!userProfile) return;
+            const dialogues = MASCOT_DIALOGUES[userProfile.avatar];
+            document.getElementById('mascot-name').innerText = userProfile.name;
+            document.getElementById('mascot-dialogue').innerText = `"${dialogues[0]}"`;
+            document.getElementById('mascot-svg-wrapper').innerHTML = MASCOT_SVGS[userProfile.avatar];
+        }
+
+        function triggerResetProfile() {
+            if (confirm("Adakah anda ingin menukar profil ejen? Skor semasa anda akan diset semula.")) {
+                userProfile = null;
+                userStars = 0;
+                localStorage.removeItem('userProfile');
+                localStorage.removeItem('userStars');
+                updateStarsUI();
+                switchTab('home');
+                document.getElementById('registration-section').classList.remove('hidden');
+                document.getElementById('content-home').classList.add('hidden');
+            }
+        }
+
+        // --- 7. TEACHER SETTINGS ---
+        function openTeacherSettings() {
+            const password = prompt("Masukkan kata laluan Tetapan Guru (Lalai: guru123):");
+            if (password === 'guru123') {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+                document.getElementById('teacher-settings-section').classList.remove('hidden');
+                document.getElementById('teacher-gas-url').value = gasWebappUrl;
+                speakText("Papan tetapan guru dibuka.", true);
+            } else if (password !== null) {
+                speakText("Kata laluan salah.", true);
+                alert("Kata laluan salah!");
+            }
+        }
+
+        function closeTeacherSettings() {
+            document.getElementById('teacher-settings-section').classList.add('hidden');
+            switchTab('home');
+        }
+
+        // Save new Apps Script Endpoint
+        function saveTeacherSettings() {
+            const url = document.getElementById('teacher-gas-url').value.trim();
+            gasWebappUrl = url;
+            localStorage.setItem('gasWebappUrl', url);
+            speakText("Tetapan pautan Google Sheets disimpan.", true);
+            alert("URL Apps Script disimpan dengan jaya!");
+            closeTeacherSettings();
+        }
+
+        function clearAllLocalScores() {
+            if (confirm("Adakah anda pasti untuk menetapkan semula semua merit terkumpul murid?")) {
+                userStars = 0;
+                updateStarsUI();
+                speakText("Merit bintang diset semula.", true);
+                alert("Skor dikosongkan.");
+            }
+        }
+
+        // --- 8. AUDIO EFFECTS SYNTHESIZER (WEB AUDIO API) ---
+        function playChime(type) {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            const now = ctx.currentTime;
+            
+            if (type === 'success') {
+                // Victory arpeggio (C4, E4, G4, C5)
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(261.63, now);
+                osc.frequency.setValueAtTime(329.63, now + 0.1);
+                osc.frequency.setValueAtTime(392.00, now + 0.2);
+                osc.frequency.setValueAtTime(523.25, now + 0.3);
+                
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.2, now + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+                
+                osc.start(now);
+                osc.stop(now + 0.85);
+            } else if (type === 'buzzer') {
+                // Low fail buzzer
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(130.00, now);
+                osc.frequency.linearRampToValueAtTime(80.00, now + 0.4);
+                
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+                
+                osc.start(now);
+                osc.stop(now + 0.6);
+            } else if (type === 'laser') {
+                // Futuristic laser sweep
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400.00, now);
+                osc.frequency.exponentialRampToValueAtTime(1500.00, now + 0.3);
+                
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+                
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'click') {
+                // Short pop/click
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800.00, now);
+                
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+                
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'sweep') {
+                // Sweep / clean dust sound (crackle)
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.25);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.linearRampToValueAtTime(0.0001, now + 0.28);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        // --- 9. DAILY GOOD DEED ---
+        function performDailyDeed(name, stars, feedback) {
+            if (!userProfile) return;
+            userStars += stars;
+            localStorage.setItem('userStars', userStars);
+            updateStarsUI();
+
+            const feedbackBox = document.getElementById('deed-feedback');
+            const feedbackText = document.getElementById('deed-feedback-text');
+            if (feedbackBox && feedbackText) {
+                feedbackBox.classList.remove('hidden');
+                feedbackText.innerHTML = `<strong>Amalan Terpuji '${name}' Disimpan! (+${stars} Bintang)</strong>. <span class="block mt-0.5 text-xs text-slate-400">${feedback}</span>`;
+            }
+
+            playChime('success');
+            speakText(`Terima kasih Ejen ${userProfile.name}. Amalan ${name} direkodkan. ${feedback}`);
+            
+            // Post score background
+            postScoreToSheets(name, stars, `Check-in amalan harian: ${name}`);
+        }
+
+        function updateStarsUI() {
+            const homeStars = document.getElementById('home-stars-count');
+            if (homeStars) {
+                homeStars.querySelector('span').innerText = userStars;
+            }
+            updateLeaderboard();
+        }
+
+        // --- 10. E-BOOK HUB ---
+        function renderEbookSlide() {
+            const page = EBOOK_PAGES[ebookCurrentSlide];
+            document.getElementById('ebook-slide-num').innerText = page.pageText;
+            document.getElementById('ebook-title').innerText = page.title;
+            document.getElementById('ebook-story-text').innerText = page.text;
+            document.getElementById('ebook-indicator').innerText = `Halaman ${ebookCurrentSlide + 1} dari 4`;
+            
+            const graphics = [EBOOK_GRAPHICS.adab, EBOOK_GRAPHICS.masa, EBOOK_GRAPHICS.tolong, EBOOK_GRAPHICS.bersih];
+            document.getElementById('ebook-graphic-container').innerHTML = graphics[ebookCurrentSlide];
+            
+            document.getElementById('btn-prev-ebook').disabled = (ebookCurrentSlide === 0);
+            document.getElementById('btn-next-ebook').disabled = (ebookCurrentSlide === 3);
+        }
+
+        function nextEbookSlide() {
+            if (ebookCurrentSlide < 3) {
+                ebookCurrentSlide++;
+                renderEbookSlide();
+                speakCurrentSlide();
+            }
+        }
+
+        function prevEbookSlide() {
+            if (ebookCurrentSlide > 0) {
+                ebookCurrentSlide--;
+                renderEbookSlide();
+                speakCurrentSlide();
+            }
+        }
+
+        function speakCurrentSlide() {
+            const page = EBOOK_PAGES[ebookCurrentSlide];
+            speakText(`${page.title}. ${page.text}`, true);
+        }
+
+        function speakEbookContent() {
+            let fullText = "Memulakan pembacaan komik sahsiah. ";
+            EBOOK_PAGES.forEach(p => {
+                fullText += `${p.title}. ${p.text} ... `;
+            });
+            speakText(fullText, true);
+        }
+
+        // --- 11. MULTIMEDIA VIDEOPLAY & SOUND THERAPY ---
+        function playVideoSimulation() {
+            document.getElementById('video-overlay').style.display = 'none';
+            isVideoPlaying = true;
+            videoStartTime = 0;
+            document.getElementById('btn-video-play-icon').className = "fa-solid fa-pause";
+            speakText("Memulakan video.", true);
+            requestAnimationFrame(drawVideoFrame);
+        }
+
+        function toggleVideoPlayback() {
+            if (isVideoPlaying) {
+                isVideoPlaying = false;
+                document.getElementById('btn-video-play-icon').className = "fa-solid fa-play";
+                speakText("Simulasi dijeda", true);
+            } else {
+                document.getElementById('video-overlay').style.display = 'none';
+                isVideoPlaying = true;
+                videoStartTime = performance.now() - (videoStartTime ? (performance.now() - videoStartTime) % videoDuration : 0);
+                document.getElementById('btn-video-play-icon').className = "fa-solid fa-play"; // will change to pause when drawing
+                speakText("Menyambung semula", true);
+                requestAnimationFrame(drawVideoFrame);
+            }
+        }
+
+        function stopVideoSimulation() {
+            isVideoPlaying = false;
+            videoStartTime = 0;
+            if (document.getElementById('btn-video-play-icon')) {
+                document.getElementById('btn-video-play-icon').className = "fa-solid fa-play";
+            }
+            if (document.getElementById('video-overlay')) {
+                document.getElementById('video-overlay').style.display = 'flex';
+            }
+            if (document.getElementById('video-timer')) {
+                document.getElementById('video-timer').innerText = `00:00 / 00:15`;
+            }
+            if (document.getElementById('video-caption-box')) {
+                document.getElementById('video-caption-box').innerText = "Klik butang 'Main' untuk mulakan.";
+            }
+            if (videoAnimationId) cancelAnimationFrame(videoAnimationId);
+        }
+
+        function toggleClosedCaptions() {
+            ccEnabled = !ccEnabled;
+            const btn = document.getElementById('btn-cc-toggle');
+            if (ccEnabled) {
+                btn.className = "bg-heroCyan/20 text-heroCyan px-2.5 py-1 rounded text-xs font-bold border border-heroCyan/30 transition";
+                speakText("Sari kata dibuka", true);
+            } else {
+                btn.className = "bg-slate-800 text-slate-400 px-2.5 py-1 rounded text-xs font-bold border border-slate-700 transition";
+                speakText("Sari kata ditutup", true);
+            }
+        }
+
+        function playAudioDescription() {
+            speakText("Deskripsi Audio: Seorang murid melihat kertas sampah bersepah di lantai. Murid segera membongkok, mengutip kertas tersebut, dan memasukkannya ke dalam tong kitar semula berwarna biru.", true);
+        }
+
+        function drawVideoFrame(timestamp) {
+            if (!isVideoPlaying) return;
+            if (!videoStartTime) videoStartTime = timestamp;
+            const elapsed = timestamp - videoStartTime;
+
+            if (elapsed >= videoDuration) {
+                stopVideoSimulation();
+                return;
+            }
+
+            const canvas = document.getElementById('video-canvas');
+            if (!canvas) return;
+            canvas.width = 640;
+            canvas.height = 360;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Background
+            ctx.fillStyle = '#0b1329';
+            ctx.fillRect(0, 0, w, h);
+
+            // Stars
+            ctx.fillStyle = '#ffffff';
+            for (let i = 0; i < 20; i++) {
+                let x = (Math.sin(i * 12.3) * 0.5 + 0.5) * w;
+                let y = (Math.cos(i * 45.6) * 0.5 + 0.5) * h;
+                ctx.fillRect(x, y, 1.5, 1.5);
+            }
+
+            // Floor
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, h - 50, w, 50);
+
+            // Bin
+            ctx.fillStyle = '#22d3ee';
+            ctx.fillRect(450, h - 85, 30, 35);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(455, h - 80, 20, 5);
+
+            // Trash
+            const trashX = 250;
+            const trashY = h - 60;
+            const isPicked = elapsed > 6000;
+            if (!isPicked) {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(trashX, trashY, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Hero
+            let heroX = 50;
+            if (elapsed < 5000) {
+                heroX = 50 + (elapsed / 5000) * 200; // walk to trash
+            } else if (elapsed < 7000) {
+                heroX = 250; // pick up
+            } else if (elapsed < 11000) {
+                heroX = 250 + ((elapsed - 7000) / 4000) * 200; // walk to bin
+            } else {
+                heroX = 450; // throw and victory
+            }
+
+            ctx.save();
+            ctx.translate(heroX, h - 90);
+            // Body
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-8, 10, 16, 20);
+            // Head
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.arc(0, 0, 7, 0, Math.PI * 2);
+            ctx.fill();
+            // Hands
+            ctx.fillStyle = '#facc15';
+            if (elapsed >= 5000 && elapsed < 7000) {
+                ctx.fillRect(-11, 10, 3, 15); // down
+            } else if (elapsed >= 11000) {
+                ctx.fillRect(-11, -5, 3, 15); // up (victory!)
+                ctx.fillRect(8, -5, 3, 15);
+            } else {
+                ctx.fillRect(-11, 8, 3, 12);
+            }
+            // Carried trash
+            if (elapsed >= 7000 && elapsed < 11000) {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(6, 12, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Caption
+            let capText = "";
+            if (elapsed < 5000) capText = "Ejen Misi berjalan meronda kawasan koridor.";
+            else if (elapsed < 7000) capText = "Ejen melihat sekeping kertas sampah lalu mengutipnya.";
+            else if (elapsed < 11000) capText = "Ejen membawa sampah tersebut ke tong kitar semula.";
+            else capText = "Misi Selesai! Koridor kini bersih dan selamat.";
+
+            const captionBox = document.getElementById('video-caption-box');
+            if (captionBox) {
+                captionBox.style.display = ccEnabled ? 'block' : 'none';
+                captionBox.innerText = capText;
+            }
+
+            const timer = document.getElementById('video-timer');
+            if (timer) {
+                let sec = Math.floor(elapsed / 1000);
+                timer.innerText = `00:${String(sec).padStart(2,'0')} / 00:15`;
+            }
+
+            videoAnimationId = requestAnimationFrame(drawVideoFrame);
+        }
+
+        // Ambient calm arpeggio synth
+        function startTherapySynth() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const merger = audioCtx.createChannelMerger(2);
+            const oscL = audioCtx.createOscillator();
+            oscL.frequency.value = 120;
+            const oscR = audioCtx.createOscillator();
+            oscR.frequency.value = 124; // 4Hz delta beat
+            
+            const gainL = audioCtx.createGain(); gainL.gain.value = 0.04;
+            const gainR = audioCtx.createGain(); gainR.gain.value = 0.04;
+
+            oscL.connect(gainL); oscR.connect(gainR);
+            gainL.connect(merger, 0, 0); gainR.connect(merger, 0, 1);
+            merger.connect(audioCtx.destination);
+            
+            oscL.start(); oscR.start();
+            therapyNodes.push(oscL, oscR, gainL, gainR);
+
+            const scale = [261.63, 293.66, 329.63, 392.00, 440.00];
+            therapyInterval = setInterval(() => {
+                if (!audioCtx || audioCtx.state === 'suspended') return;
+                const f = scale[Math.floor(Math.random() * scale.length)];
+                const osc = audioCtx.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.5);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 2.6);
+            }, 1800);
+        }
+
+        function toggleTherapyAudio() {
+            therapyPlaying = !therapyPlaying;
+            const btn = document.getElementById('btn-therapy-play');
+            const statusText = document.getElementById('therapy-status-text');
+            const icon = document.getElementById('therapy-icon-container');
+
+            if (therapyPlaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                statusText.innerText = "Aktif...";
+                statusText.className = "text-[10px] text-heroCyan font-semibold";
+                icon.className = "w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center text-heroCyan animate-pulse";
+                startTherapySynth();
+                speakText("Terapi gelombang minda bermula.", true);
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                statusText.innerText = "Dimatikan";
+                statusText.className = "text-[10px] text-slate-500";
+                icon.className = "w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-heroCyan";
+                stopTherapySynth();
+                speakText("Terapi dimatikan.", true);
+            }
+        }
+
+        function stopTherapySynth() {
+            if (therapyInterval) { clearInterval(therapyInterval); therapyInterval = null; }
+            therapyNodes.forEach(node => { try { node.stop(); } catch(e) {} });
+            therapyNodes = [];
+            if (audioCtx) { try { audioCtx.close(); } catch(e) {} audioCtx = null; }
+        }
+
+        // --- 12. 6 MISSION ZONES CORE ENGINE (3 CLICK SYSTEM) ---
+        const MISSION_METADATA = {
+            1: {
+                badge: "ZON MISI 1: RADAR KEHADIRAN",
+                title: "Misi Kehadiran Awal",
+                objective: "Melatih kepatuhan masa murid hadir awal pagi ke sekolah.",
+                taklimatText: "Ejen Muda! Radar mengesan pintu pagar sekolah akan ditutup sebentar lagi. Jom bersiap pagi dengan pantas dan datang awal ke sekolah supaya kelas kita sentiasa bersedia!",
+                gameName: "Cabaran Beg Misi Pagi",
+                instructions: "Klik 2 objek sekolah sahaja (Beg dan Kasut) untuk dimasukkan ke dalam beg.",
+                question: "Apabila jam loceng peribadi berbunyi pada pukul 6.30 pagi, ejen wira patut...",
+                choiceA: "Tarik selimut tebal dan sambung tidur lena.",
+                choiceB: "Segera bangun tidur dengan ceria dan terus mandi."
+            },
+            2: {
+                badge: "ZON MISI 2: AKSI KILAT",
+                title: "Misi Tugasan Cepat",
+                objective: "Melatih kecekapan murid menyiapkan dan menghantar kerja sekolah.",
+                taklimatText: "Aksi Kilat diaktifkan! Selesaikan tugasan dengan pantas untuk mengelakkan kerja sekolah kita bertimbun tinggi di atas meja. Fokus sepenuhnya!",
+                gameName: "Cari Buku Misi Belajar",
+                instructions: "Klik 2 objek penting belajar sahaja (Buku Latihan dan Kotak Pensel) dalam laci berselerak.",
+                question: "Bilakah waktu terbaik untuk menghantar buku latihan kerja sekolah kepada cikgu?",
+                choiceA: "Simpan dalam beg sekolah sahaja sampai esok hari.",
+                choiceB: "Letak di atas meja cikgu dengan kemas sebaik sahaja siap."
+            },
+            3: {
+                badge: "ZON MISI 3: OPERASI SIFAR SAMPAH",
+                title: "Misi Kebersihan Kelas",
+                objective: "Memupuk budaya menjaga kebersihan kelas secara sukarela.",
+                taklimatText: "Zon amaran sampah dikesan! Kelas yang bersih adalah zon selamat kita. Mari bersihkan habuk digital dan mulakan Operasi Sifar Sampah!",
+                gameName: "Operasi Sapu Habuk Kelas",
+                instructions: "Klik pada kawasan habuk kelabu di skrin 3 kali untuk menyapu dan membersihkan lantai.",
+                question: "Di manakah tempat yang betul untuk membuang botol plastik minuman yang telah kosong?",
+                choiceA: "Sumbat di bawah laci meja untuk disembunyikan.",
+                choiceB: "Masukkan ke dalam tong kitar semula berwarna biru."
+            },
+            4: {
+                badge: "ZON MISI 4: BANTUAN RAKAN",
+                title: "Misi Prihatin & Empati",
+                objective: "Menanam nilai prihatin membantu rakan sekelas.",
+                taklimatText: "Analisis sosial mengesan rakan sepasukan kita dalam kesusahan. Ejen sejati sentiasa bersedia menghulurkan tangan bantuan!",
+                gameName: "Pilih Ayat Prihatin Sahsiah",
+                instructions: "Karakter kawan sedih kerana penselnya patah. Klik ayat suara yang bersesuaian di bawah.",
+                question: "Apakah yang patut kita lakukan sebaik sahaja rakan memberikan bantuan kepada kita?",
+                choiceA: "Berjalan terus dengan sombong tanpa berkata apa-apa.",
+                choiceB: "Senyum dengan ikhlas dan sebut 'Terima Kasih'."
+            },
+            5: {
+                badge: "ZON MISI 5: PENYELAMAT RAHSIA",
+                title: "Misi Sukarelawan Guru",
+                objective: "Menggalakkan murid ringan tulang membantu tugasan guru.",
+                taklimatText: "Misi sulit diterima daripada Komander Kelas! Membantu guru menyusun meja secara rahsia ialah tugas utama seorang Ejen Elit!",
+                gameName: "Susun Meja Komander Kelas",
+                instructions: "Meja guru bersepah. Klik Pemadam Papan Hitam dan Buku berselerak untuk menyusunnya.",
+                question: "Cikgu sedang sibuk menyapu sampah di belakang kelas. Apakah tindakan terbaik kita?",
+                choiceA: "Buat tidak tahu dan sambung bersembang dengan kawan.",
+                choiceB: "Segera ambil penyodok sampah dan tolong sapu bersama."
+            },
+            6: {
+                badge: "ZON MISI 6: KAWALAN I.R.I.S. (PEMULIHAN SAHSIAH)",
+                title: "Misi Fokus Kawalan Diri",
+                objective: "Melatih kawalan emosi dan mematuhi disiplin di dalam kelas.",
+                taklimatText: "Kawalan I.R.I.S. diaktifkan! Pasang kanta fokus anda pada guru di hadapan. Pastikan sistem anda tenang dan tidak mengganggu rakan lain.",
+                gameName: "Tepuk Fokus Sahsiah",
+                instructions: "Gambar bertukar setiap 3 saat. Klik kad yang memaparkan sahsiah positif (Fokus) SAHAJA. JANGAN klik mengusik rakan!",
+                question: "Apabila cikgu sedang mengajar di hadapan kelas, tindakan ejen sahsiah ialah...",
+                choiceA: "Berbual kosong dan membaling kertas mengusik rakan sebelah.",
+                choiceB: "Duduk dengan tertib, senyap, dan mendengar arahan guru."
+            }
+        };
+
+        function launchMission(id) {
+            playChime('laser');
+            activeMissionId = id;
+            currentGameState = 'input';
+            hasTaklimatPlayed = false;
+            currentDustClicks = 0;
+            m1BegPacked = false;
+            m1KasutPacked = false;
+            m2BukuPacked = false;
+            m2PenselPacked = false;
+            m5EraserTidy = false;
+            m5BooksTidy = false;
+            if (game6RotationInterval) clearInterval(game6RotationInterval);
+
+            // Toggle screens
+            document.getElementById('misi-selector').classList.add('hidden');
+            document.getElementById('game-arena').classList.remove('hidden');
+
+            // Render details
+            const meta = MISSION_METADATA[id];
+            document.getElementById('mission-badge').innerText = meta.badge;
+            document.getElementById('mission-title').innerText = meta.title;
+            document.getElementById('mission-objective').innerText = meta.objective;
+            
+            // Set phase views
+            document.getElementById('game-phase-input').classList.remove('hidden');
+            document.getElementById('game-phase-process').classList.add('hidden');
+            document.getElementById('game-phase-output').classList.add('hidden');
+            document.getElementById('game-phase-success').classList.add('hidden');
+
+            // Reset start button
+            const startBtn = document.getElementById('btn-start-misi');
+            startBtn.disabled = true;
+            startBtn.className = "flex-1 bg-slate-800 border border-slate-700 text-slate-500 font-bold py-3.5 rounded-xl text-xs transition cursor-not-allowed transform scale-95";
+
+            // Draw input visuals
+            drawInputVisual(id);
+            document.getElementById('input-narration-text').innerText = `"${meta.taklimatText}"`;
+            
+            speakText(meta.taklimatText);
+            
+            // Enable Mula Misi after 3s delay or when narration begins
+            setTimeout(() => {
+                startBtn.disabled = false;
+                startBtn.className = "flex-1 bg-heroYellow hover:bg-yellow-500 text-slate-950 font-black py-3.5 rounded-xl text-xs transition shadow-lg transform scale-100";
+            }, 1000);
+        }
+
+        function playTaklimatAudio() {
+            const meta = MISSION_METADATA[activeMissionId];
+            speakText(meta.taklimatText, true);
+        }
+
+        function drawInputVisual(id) {
+            const container = document.getElementById('input-visual-container');
+            if (id === 1) {
+                container.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4 w-full h-full p-2">
+                        <div class="border border-green-500/30 bg-green-950/20 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">🏫</span>
+                            <span class="text-[10px] font-bold text-green-400 mt-2">A: Pintu Pagar Terbuka (Awal)</span>
+                        </div>
+                        <div class="border border-red-500/30 bg-red-950/20 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">🚧</span>
+                            <span class="text-[10px] font-bold text-red-400 mt-2">B: Pagar Ditutup (Lewat)</span>
+                        </div>
+                    </div>
+                `;
+            } else if (id === 2) {
+                container.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4 w-full h-full p-2">
+                        <div class="border border-green-500/30 bg-green-950/20 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">📚</span>
+                            <span class="text-[10px] font-bold text-green-400 mt-2">A: Meja Kemas (Siap Kerja)</span>
+                        </div>
+                        <div class="border border-red-500/30 bg-red-950/20 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">📁</span>
+                            <span class="text-[10px] font-bold text-red-400 mt-2">B: Buku Bertimbun (Tangguh)</span>
+                        </div>
+                    </div>
+                `;
+            } else if (id === 3) {
+                container.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center bg-slate-900 border border-slate-800 rounded-xl p-4">
+                        <span class="text-4xl animate-bounce">🧹</span>
+                        <span class="text-xs font-bold text-heroCyan mt-3">Siri Simulasi Kebersihan Kelas A+</span>
+                    </div>
+                `;
+            } else if (id === 4) {
+                container.innerHTML = `
+                    <div class="grid grid-cols-2 gap-2 w-full h-full p-2">
+                        <div class="border border-slate-800 bg-slate-900 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">😢</span>
+                            <span class="text-[9px] text-slate-400 mt-1">Kawan Menangis</span>
+                        </div>
+                        <div class="border border-slate-800 bg-slate-900 p-2 rounded-xl text-center flex flex-col justify-center items-center">
+                            <span class="text-3xl">🤝</span>
+                            <span class="text-[9px] text-heroYellow mt-1">Tolong Rakan</span>
+                        </div>
+                    </div>
+                `;
+            } else if (id === 5) {
+                container.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center bg-slate-900 border border-slate-800 rounded-xl p-4">
+                        <span class="text-4xl">👩‍🏫</span>
+                        <span class="text-xs font-bold text-indigo-400 mt-3">Guru Sarat Membawa Banyak Buku</span>
+                    </div>
+                `;
+            } else if (id === 6) {
+                container.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center bg-slate-900 border border-slate-800 rounded-xl p-4">
+                        <span class="text-4xl animate-pulse">👁️</span>
+                        <span class="text-xs font-bold text-purple-400 mt-3">Kawalan Tumpuan I.R.I.S. Aktif</span>
+                    </div>
+                `;
+            }
+        }
+
+        // --- PHASE 2: GAMEPLAY PROCESS ---
+        function transitionToProcess() {
+            playChime('click');
+            currentGameState = 'process';
+            document.getElementById('game-phase-input').classList.add('hidden');
+            document.getElementById('game-phase-process').classList.remove('hidden');
+
+            const meta = MISSION_METADATA[activeMissionId];
+            document.getElementById('process-game-name').innerText = meta.gameName;
+            document.getElementById('process-instructions').innerText = meta.instructions;
+
+            // Load Game Mechanics
+            const playField = document.getElementById('process-play-field');
+            playField.innerHTML = "";
+
+            if (activeMissionId === 1) {
+                // Beg Misi Pagi: 4 items (Beg, Kasut, Mainan, Bantal)
+                playField.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full max-w-2xl text-center">
+                        <button onclick="clickMisi1Item('beg')" id="item-m1-beg" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">🎒</span><span class="text-xs text-white font-bold">Beg Sekolah</span>
+                        </button>
+                        <button onclick="clickMisi1Item('kasut')" id="item-m1-kasut" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">👟</span><span class="text-xs text-white font-bold">Kasut</span>
+                        </button>
+                        <button onclick="clickMisi1Item('mainan')" id="item-m1-mainan" class="p-4 bg-slate-900 border border-slate-850 rounded-2xl flex flex-col items-center space-y-2 transition opacity-60">
+                            <span class="text-4xl">🧸</span><span class="text-xs text-slate-400">Mainan</span>
+                        </button>
+                        <button onclick="clickMisi1Item('bantal')" id="item-m1-bantal" class="p-4 bg-slate-900 border border-slate-850 rounded-2xl flex flex-col items-center space-y-2 transition opacity-60">
+                            <span class="text-4xl">🛌</span><span class="text-xs text-slate-400">Bantal</span>
+                        </button>
+                    </div>
+                `;
+                speakText("Sila klik objek sekolah, iaitu Beg dan Kasut.");
+            } else if (activeMissionId === 2) {
+                // Cari Buku Misi: 4 items (Buku, Pensel, Komik, Pembaris Patah)
+                playField.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full max-w-2xl text-center">
+                        <button onclick="clickMisi2Item('buku')" id="item-m2-buku" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">📓</span><span class="text-xs text-white font-bold">Buku Latihan</span>
+                        </button>
+                        <button onclick="clickMisi2Item('pensel')" id="item-m2-pensel" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">✏️</span><span class="text-xs text-white font-bold">Kotak Pensel</span>
+                        </button>
+                        <button onclick="clickMisi2Item('komik')" id="item-m2-komik" class="p-4 bg-slate-900 border border-slate-850 rounded-2xl flex flex-col items-center space-y-2 transition opacity-60">
+                            <span class="text-4xl">📖</span><span class="text-xs text-slate-400">Komik</span>
+                        </button>
+                        <button onclick="clickMisi2Item('pembaris')" id="item-m2-pembaris" class="p-4 bg-slate-900 border border-slate-850 rounded-2xl flex flex-col items-center space-y-2 transition opacity-60">
+                            <span class="text-4xl">📏</span><span class="text-xs text-slate-400">Pembaris Patah</span>
+                        </button>
+                    </div>
+                `;
+                speakText("Sila klik Buku Latihan dan Kotak Pensel.");
+            } else if (activeMissionId === 3) {
+                // Operasi Sifar Sampah: Digital dust sweep
+                playField.innerHTML = `
+                    <div class="relative w-full max-w-md aspect-video bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col items-center justify-center cursor-pointer" onclick="clickDigitalDust()">
+                        <!-- Clean floor underneath -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-center">
+                            <span class="text-5xl">✨✨</span>
+                            <span class="text-xs font-bold text-green-400 mt-2">Lantai Bersih Berkilat!</span>
+                        </div>
+                        <!-- Dust Overlay -->
+                        <div id="dust-overlay" class="absolute inset-0 bg-slate-700/85 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4 transition-all duration-300">
+                            <span class="text-5xl text-slate-500 animate-pulse"><i class="fa-solid fa-wind"></i></span>
+                            <span class="text-xs font-bold text-slate-300 mt-3">Klik skrin 3 kali untuk menyapu habuk!</span>
+                            <span id="dust-clicks-left" class="text-[10px] text-heroCyan mt-1 font-bold">Habuk: 100%</span>
+                        </div>
+                    </div>
+                `;
+                speakText("Klik skrin untuk menyapu habuk.");
+            } else if (activeMissionId === 4) {
+                // Pilih Ayat Prihatin
+                playField.innerHTML = `
+                    <div class="flex flex-col items-center space-y-6 w-full max-w-md">
+                        <!-- Friend Avatar -->
+                        <div class="flex items-center gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl w-full">
+                            <span class="text-5xl" id="m4-friend-emoji">😢</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Raju sekelas</h4>
+                                <p class="text-xs text-slate-400 italic">"Alah, pensel saya patah... Macam mana nak tulis?"</p>
+                            </div>
+                        </div>
+                        <!-- Speech bubble selections -->
+                        <div class="w-full flex flex-col gap-3">
+                            <button onclick="clickMisi4Speech('wrong')" class="w-full bg-slate-800 hover:bg-slate-750 p-4 rounded-xl text-left border border-slate-700 text-xs font-medium text-slate-300 hover:border-red-500 transition">
+                                "Sebab tu kena bawa pensel lebih. Padan muka."
+                            </button>
+                            <button onclick="clickMisi4Speech('correct')" class="w-full bg-slate-800 hover:bg-slate-750 p-4 rounded-xl text-left border border-slate-700 text-xs font-bold text-white hover:border-heroYellow transition flex items-center justify-between group">
+                                <span>"Raju jangan sedih, awak boleh pinjam pensel saya dahulu."</span>
+                                <i class="fa-solid fa-heart text-heroPink opacity-0 group-hover:opacity-100 transition"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                speakText("Pilih jawapan yang prihatin untuk Raju.");
+            } else if (activeMissionId === 5) {
+                // Susun Meja Komander
+                playField.innerHTML = `
+                    <div class="grid grid-cols-2 gap-6 w-full max-w-md text-center">
+                        <button onclick="clickMisi5Item('pemadam')" id="item-m5-pemadam" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">🧽</span>
+                            <span class="text-xs text-white font-bold">Kutip Pemadam Lantai</span>
+                        </button>
+                        <button onclick="clickMisi5Item('buku')" id="item-m5-buku" class="game-item-glow p-4 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center space-y-2 transition transform hover:scale-105">
+                            <span class="text-4xl">📚</span>
+                            <span class="text-xs text-white font-bold">Susun Buku Condong</span>
+                        </button>
+                    </div>
+                `;
+                speakText("Sila klik pemadam papan hitam dan buku berselerak.");
+            } else if (activeMissionId === 6) {
+                // Tepuk Fokus Sahsiah
+                playField.innerHTML = `
+                    <div class="flex flex-col items-center space-y-5 w-full max-w-sm">
+                        <div class="bg-slate-900 border-2 border-heroYellow p-4 rounded-2xl w-full text-center aspect-video flex flex-col justify-center items-center" id="m6-card-display">
+                            <!-- Injected card content -->
+                        </div>
+                        <button onclick="clickMisi6ActiveCard()" class="w-full bg-heroYellow hover:bg-yellow-500 text-slate-950 font-black py-4 rounded-xl text-sm transition shadow-lg transform active:scale-95">
+                            💥 TEPUK KAD FOKUS [ Klik 2 ]
+                        </button>
+                    </div>
+                `;
+                speakText("Tunggu kad fokus memandang guru atau menulis nota, kemudian ketik butang Tepuk Kad.");
+                startMisi6Rotation();
+            }
+        }
+
+        // Game 1 logic
+        let m1BegPacked = false;
+        let m1KasutPacked = false;
+        function clickMisi1Item(item) {
+            playChime('click');
+            if (item === 'beg') {
+                m1BegPacked = true;
+                document.getElementById('item-m1-beg').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Beg dimasukkan.");
+            } else if (item === 'kasut') {
+                m1KasutPacked = true;
+                document.getElementById('item-m1-kasut').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Kasut bersedia.");
+            } else {
+                playChime('buzzer');
+                speakText("Itu bukan persediaan sekolah Ejen.");
+            }
+
+            if (m1BegPacked && m1KasutPacked) {
+                setTimeout(transitionToOutput, 800);
+            }
+        }
+
+        // Game 2 logic
+        let m2BukuPacked = false;
+        let m2PenselPacked = false;
+        function clickMisi2Item(item) {
+            playChime('click');
+            if (item === 'buku') {
+                m2BukuPacked = true;
+                document.getElementById('item-m2-buku').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Buku latihan disiapkan.");
+            } else if (item === 'pensel') {
+                m2PenselPacked = true;
+                document.getElementById('item-m2-pensel').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Kotak pensel bersedia.");
+            } else {
+                playChime('buzzer');
+                speakText("Fokus belajar dahulu Ejen.");
+            }
+
+            if (m2BukuPacked && m2PenselPacked) {
+                setTimeout(transitionToOutput, 800);
+            }
+        }
+
+        // Game 3 logic
+        function clickDigitalDust() {
+            if (currentDustClicks < 3) {
+                currentDustClicks++;
+                playChime('sweep');
+                const overlay = document.getElementById('dust-overlay');
+                const textClicks = document.getElementById('dust-clicks-left');
+                const percent = 100 - (currentDustClicks * 33);
+                
+                if (overlay) {
+                    overlay.style.backgroundColor = `rgba(100, 116, 139, ${0.85 - (currentDustClicks * 0.28)})`;
+                }
+                if (textClicks) {
+                    textClicks.innerText = `Habuk: ${percent > 0 ? percent : 0}%`;
+                }
+                speakText("Sapu habuk.");
+
+                if (currentDustClicks === 3) {
+                    if (overlay) overlay.style.display = "none";
+                    speakText("Kelas bersih berkilat!");
+                    setTimeout(transitionToOutput, 1200);
+                }
+            }
+        }
+
+        // Game 4 logic
+        function clickMisi4Speech(type) {
+            if (type === 'correct') {
+                playChime('success');
+                document.getElementById('m4-friend-emoji').innerText = "😄";
+                document.getElementById('m4-friend-emoji').parentElement.querySelector('p').innerText = '"Terima kasih! Awak kawan terbaik."';
+                speakText("Bagus! Raju tersenyum gembira.");
+                setTimeout(transitionToOutput, 1800);
+            } else {
+                playChime('buzzer');
+                speakText("Jangan mengusik Raju. Gunakan ayat prihatin.");
+            }
+        }
+
+        // Game 5 logic
+        let m5EraserTidy = false;
+        let m5BooksTidy = false;
+        function clickMisi5Item(item) {
+            playChime('click');
+            if (item === 'pemadam') {
+                m5EraserTidy = true;
+                document.getElementById('item-m5-pemadam').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Pemadam papan hitam diletakkan di rak.");
+            } else if (item === 'buku') {
+                m5BooksTidy = true;
+                document.getElementById('item-m5-buku').className = "p-4 bg-slate-850 border border-slate-800 rounded-2xl opacity-30 flex flex-col items-center space-y-2 cursor-not-allowed";
+                speakText("Buku latihan disusun kemas.");
+            }
+
+            if (m5EraserTidy && m5BooksTidy) {
+                speakText("Meja guru bersih kemas!");
+                setTimeout(transitionToOutput, 1200);
+            }
+        }
+
+        // Game 6 logic
+        function startMisi6Rotation() {
+            const cards = [
+                { emoji: "👩‍🏫", text: "Cikgu Mengajar (Kad 1)", type: "correct", num: 1 },
+                { emoji: "✏️", text: "Menulis Nota (Kad 2)", type: "correct", num: 2 },
+                { emoji: "😜", text: "Mengusik Rakan (Kad 3)", type: "wrong", num: 3 }
+            ];
+            
+            const display = document.getElementById('m6-card-display');
+            let idx = 0;
+            
+            const updateCard = () => {
+                if (game6IsFrozen) return;
+                const card = cards[idx];
+                game6ActiveCard = card.num;
+                display.innerHTML = `
+                    <span class="text-5xl">${card.emoji}</span>
+                    <span class="text-sm font-bold text-white mt-2">${card.text}</span>
+                    <span class="text-[10px] ${card.type==='correct'?'text-green-400':'text-red-400'} font-bold uppercase mt-1 tracking-wider">${card.type==='correct'?'Fokus':'Jangan Tepuk'}</span>
+                `;
+                idx = (idx + 1) % cards.length;
+            };
+
+            updateCard();
+            game6RotationInterval = setInterval(updateCard, 2200);
+        }
+
+        function clickMisi6ActiveCard() {
+            if (game6IsFrozen) return;
+            if (game6ActiveCard === 1 || game6ActiveCard === 2) {
+                // Correct tap
+                playChime('success');
+                if (game6RotationInterval) clearInterval(game6RotationInterval);
+                speakText("Tepukan tepat! Ejen fokus belajar.");
+                setTimeout(transitionToOutput, 1000);
+            } else {
+                // Incorrect (tapped mengusik)
+                playChime('buzzer');
+                triggerMisi6Lock();
+            }
+        }
+
+        function triggerMisi6Lock() {
+            game6IsFrozen = true;
+            const overlay = document.getElementById('process-lock-overlay');
+            overlay.classList.remove('hidden');
+            
+            speakText("Amaran gangguan! Sila bertenang, letak tangan di atas meja, tarik nafas, dan cuba lagi.", true);
+
+            let timer = 3;
+            const countdownEl = document.getElementById('lock-countdown');
+            countdownEl.innerText = `Bertenang... ${timer} saat`;
+
+            const lockInterval = setInterval(() => {
+                timer--;
+                countdownEl.innerText = `Bertenang... ${timer} saat`;
+                if (timer <= 0) {
+                    clearInterval(lockInterval);
+                    overlay.classList.add('hidden');
+                    game6IsFrozen = false;
+                }
+            }, 1000);
+        }
+
+        // --- PHASE 3: OUTPUT / EVALUATION ---
+        function transitionToOutput() {
+            currentGameState = 'output';
+            document.getElementById('game-phase-process').classList.add('hidden');
+            document.getElementById('game-phase-output').classList.remove('hidden');
+
+            const meta = MISSION_METADATA[activeMissionId];
+            document.getElementById('output-question').innerText = meta.question;
+            document.getElementById('text-choice-A').innerText = meta.choiceA;
+            document.getElementById('text-choice-B').innerText = meta.choiceB;
+
+            // Load visual icons
+            document.getElementById('visual-choice-A').innerHTML = `<span class="text-3xl">❌</span>`;
+            document.getElementById('visual-choice-B').innerHTML = `<span class="text-3xl">✅</span>`;
+            
+            speakText(meta.question);
+        }
+
+        function submitOutputAnswer(choice) {
+            if (choice === 'B') {
+                playChime('success');
+                transitionToSuccess();
+            } else {
+                playChime('buzzer');
+                speakText("Kurang tepat Ejen. Pilih tindakan sahsiah yang baik.");
+            }
+        }
+
+        function transitionToSuccess() {
+            currentGameState = 'success';
+            document.getElementById('game-phase-output').classList.add('hidden');
+            document.getElementById('game-phase-success').classList.remove('hidden');
+
+            const meta = MISSION_METADATA[activeMissionId];
+            
+            // Add merit locally
+            userStars += 20;
+            localStorage.setItem('userStars', userStars);
+            updateStarsUI();
+
+            // Setup QR Code overlay animations based on mission
+            const overlay = document.getElementById('qr-radar-overlay');
+            overlay.className = "absolute inset-0 pointer-events-none rounded-2xl border-4 z-10 transition-all duration-500 animate-pulse";
+            
+            const borderColors = {
+                1: 'border-green-500/80 shadow-[0_0_15px_#22c55e]',
+                2: 'border-cyan-500/80 shadow-[0_0_15px_#06b6d4]',
+                3: 'border-emerald-500/80 shadow-[0_0_15px_#10b981]',
+                4: 'border-pink-500/80 shadow-[0_0_15px_#ec4899]',
+                5: 'border-red-500/80 shadow-[0_0_15px_#ef4444]',
+                6: 'border-indigo-500/80 shadow-[0_0_15px_#6366f1]'
+            };
+            overlay.className += " " + borderColors[activeMissionId];
+
+            // Render customized canvas QR Code
+            drawQrStamp(activeMissionId);
+
+            speakText("Misi Berjaya! Merit anda telah dikemas kini ke Google Sheets.");
+            
+            // POST score to Google Sheets
+            postScoreToSheets(meta.title, 20, `Menamatkan ${meta.badge} - Penilaian Pemahaman Betul`);
+        }
+
+        function drawQrStamp(id) {
+            const canvas = document.getElementById('qr-stamp-canvas');
+            if (!canvas) return;
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0,0,180,180);
+
+            // Draw QR corner finders
+            ctx.fillStyle = '#0f172a';
+            const drawFinder = (x, y) => {
+                ctx.fillRect(x, y, 35, 35);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x + 5, y + 5, 25, 25);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(x + 10, y + 10, 15, 15);
+            };
+            drawFinder(10, 10);
+            drawFinder(135, 10);
+            drawFinder(10, 135);
+
+            // Draw random pixel matrices (simulated data)
+            ctx.fillStyle = '#0f172a';
+            for (let r = 0; r < 20; r++) {
+                for (let c = 0; c < 20; c++) {
+                    if ((r < 5 && c < 5) || (r < 5 && c > 14) || (r > 14 && c < 5)) continue;
+                    if (Math.random() > 0.45) {
+                        ctx.fillRect(10 + c * 8, 10 + r * 8, 6, 6);
+                    }
+                }
+            }
+
+            // Draw mission specific color overlay/dots
+            const colors = { 1: '#22c55e', 2: '#06b6d4', 3: '#10b981', 4: '#ec4899', 5: '#ef4444', 6: '#6366f1' };
+            ctx.fillStyle = colors[id];
+            ctx.fillRect(80, 80, 20, 20); // Central color core
+        }
+
+        function exitMission() {
+            playChime('click');
+            if (game6RotationInterval) clearInterval(game6RotationInterval);
+            document.getElementById('game-arena').classList.add('hidden');
+            document.getElementById('misi-selector').classList.remove('hidden');
+            activeMissionId = null;
+        }
+
+        // --- 13. GOOGLE SHEETS CORE INTEGRATION (CORS-FREE) ---
+        function postScoreToSheets(kategoriMisi, skor, catatan) {
+            const syncEl = document.getElementById('sync-status');
+            if (syncEl) {
+                syncEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-heroCyan"></i> Menyegerakkan skor ke Google Sheets...`;
+                syncEl.className = "w-full text-[11px] font-semibold mt-2 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 bg-slate-900/40 text-slate-400 border border-slate-800";
+            }
+
+            if (!gasWebappUrl) {
+                console.warn("URL Google Sheets Apps Script tidak dikonfigurasikan.");
+                if (syncEl) {
+                    syncEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Amaran: Tiada sambungan Sheets (Skor disimpan lokal).`;
+                    syncEl.className = "w-full text-[11px] font-semibold mt-2 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 bg-amber-500/10 text-amber-500 border border-amber-500/20";
+                }
+                return;
+            }
+            if (!userProfile) return;
+
+            const payload = {
+                name: userProfile.name,
+                classId: userProfile.classId,
+                gameName: kategoriMisi,
+                notes: catatan,
+                teacher: "Sistem Digital",
+                score: skor,
+                avatar: userProfile.avatar
+            };
+
+            // Menggunakan format text/plain bagi melangkau preflight request OPTIONS (CORS bypass)
+            fetch(gasWebappUrl, {
+                method: 'POST',
+                mode: 'no-cors', // Penting untuk mengelakkan CORS blocking
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                console.log("Skor berjaya dihantar ke Google Sheets (no-cors mode).");
+                if (syncEl) {
+                    syncEl.innerHTML = `<i class="fa-solid fa-circle-check text-green-400"></i> Skor berjaya disimpan di Google Sheets!`;
+                    syncEl.className = "w-full text-[11px] font-semibold mt-2 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/20";
+                }
+                fetchLeaderboardData(); // Ambil kedudukan terkini selepas menghantar
+            })
+            .catch(err => {
+                console.error("Ralat semasa menghantar skor:", err);
+                if (syncEl) {
+                    syncEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400"></i> Gagal menyimpan skor. Sila semak internet.`;
+                    syncEl.className = "w-full text-[11px] font-semibold mt-2 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 bg-red-500/10 text-red-400 border border-red-500/20";
+                }
+            });
+        }
+
+        function fetchLeaderboardData() {
+            if (!gasWebappUrl) {
+                renderLeaderboardUI(leaderboardData);
+                return;
+            }
+
+            // Memastikan data berformat JSON dibaca dari Apps Script
+            const fetchUrl = gasWebappUrl.includes('?') ? (gasWebappUrl + "&format=json") : (gasWebappUrl + "?format=json");
+
+            fetch(fetchUrl)
+            .then(res => res.json())
+            .then(resData => {
+                if (resData.status === 'success' && resData.data) {
+                    renderLeaderboardUI(resData.data);
+                } else {
+                    renderLeaderboardUI(leaderboardData);
+                }
+            })
+            .catch(err => {
+                console.warn("Ralat mengambil data leaderboard, guna data lokal wira:", err);
+                renderLeaderboardUI(leaderboardData);
+            });
+        }
+
+        function renderLeaderboardUI(list) {
+            // Sort top
+            const sorted = [...list].sort((a,b) => b.score - a.score);
+
+            // Update Podium
+            document.getElementById('podium-1-name').innerText = sorted[0] ? sorted[0].name : "-";
+            document.getElementById('podium-1-score').innerText = sorted[0] ? sorted[0].score : "0";
+            document.getElementById('podium-2-name').innerText = sorted[1] ? sorted[1].name : "-";
+            document.getElementById('podium-2-score').innerText = sorted[1].score || "0"; // handle score safely
+            if (sorted[1]) document.getElementById('podium-2-score').innerText = sorted[1].score;
+            document.getElementById('podium-3-name').innerText = sorted[2] ? sorted[2].name : "-";
+            document.getElementById('podium-3-score').innerText = sorted[2] ? sorted[2].score : "0";
+
+            // Render full list
+            const listContainer = document.getElementById('leaderboard-list');
+            if (!listContainer) return;
+            
+            if (sorted.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-10 bg-slate-900/40 border border-slate-800 rounded-xl p-4 text-xs text-slate-500">
+                        <i class="fa-solid fa-cloud-arrow-down text-lg text-slate-600 block mb-2 animate-bounce"></i>
+                        Menunggu penyegerakan Google Sheets... Sila masukkan URL Apps Script di bahagian Tetapan Guru.
+                    </div>
+                `;
+                return;
+            }
+            
+            listContainer.innerHTML = "";
+
+            sorted.forEach((entry, idx) => {
+                let badgeClass = "bg-slate-800 text-slate-400";
+                if (idx === 0) badgeClass = "bg-heroYellow text-slate-950 font-bold";
+                else if (idx === 1) badgeClass = "bg-slate-300 text-slate-950 font-bold";
+                else if (idx === 2) badgeClass = "bg-amber-600 text-white font-bold";
+
+                const isCurrentUser = userProfile && entry.name.toLowerCase() === userProfile.name.toLowerCase();
+                let borderClass = isCurrentUser
+                    ? "border-heroCyan/40 bg-gradient-to-r from-cyan-950/40 to-slate-900 shadow-[0_0_12px_rgba(34,211,238,0.12)]"
+                    : "border-slate-800 bg-slate-900/50";
+
+                listContainer.innerHTML += `
+                    <div class="flex items-center justify-between p-3.5 border rounded-xl transition duration-300 ${borderClass}">
+                        <div class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${badgeClass}">${idx + 1}</span>
+                            <span class="text-base flex items-center justify-center"><i class="fa-solid fa-user-astronaut text-heroCyan"></i></span>
+                            <span class="text-sm font-semibold ${isCurrentUser ? 'text-heroCyan font-bold' : 'text-slate-200'}">${entry.name} (${entry.classId || 'Ejen'})</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-black text-heroYellow">${entry.score}</span>
+                            <i class="fa-solid fa-star text-[10px] text-heroYellow"></i>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- 14. FORUM & DIALOGUES ---
+        function renderForumPosts() {
+            const container = document.getElementById('forum-posts-container');
+            if (!container) return;
+            container.innerHTML = "";
+            
+            PRESET_FORUM_POSTS.forEach((post, idx) => {
+                let likedClass = post.liked ? 'text-heroYellow' : 'text-slate-400 hover:text-white';
+                container.innerHTML += `
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2 animate-fade-in">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-user text-slate-400"></i></span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">${post.name}</h4>
+                                    <span class="text-[10px] text-slate-500">${post.time}</span>
+                                </div>
+                            </div>
+                            <button onclick="likeForumPost(${idx})" class="flex items-center gap-1.5 text-[10px] font-bold ${likedClass} transition">
+                                <i class="fa-solid fa-thumbs-up"></i> <span>Puji (${post.likes})</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">${post.text}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function likeForumPost(idx) {
+            const post = PRESET_FORUM_POSTS[idx];
+            if (post.liked) {
+                post.likes--; post.liked = false;
+            } else {
+                post.likes++; post.liked = true;
+                speakText("Anda memuji amalan baik " + post.name);
+            }
+            renderForumPosts();
+        }
+
+        function submitForumPost() {
+            const input = document.getElementById('forum-input');
+            const text = input.value.trim();
+            if (!text || !userProfile) return;
+
+            PRESET_FORUM_POSTS.unshift({
+                name: userProfile.name,
+                time: "Baru sahaja",
+                text: text,
+                avatar: userProfile.avatar,
+                likes: 0,
+                liked: false
+            });
+
+            input.value = "";
+            renderForumPosts();
+            playChime('success');
+            speakText("Perkongsian dihantar! Tambahan 5 merit diberikan.", true);
+
+            // Post score & update
+            userStars += 5;
+            localStorage.setItem('userStars', userStars);
+            updateStarsUI();
+            postScoreToSheets("Forum Amalan Baik", 5, `Perkongsian forum: ${text}`);
+        }
+
+        // Voice record simulation for Dyslexia/ADHD inclusivity
+        let isRecording = false;
+        function simulateVoiceRecord() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                runMockRecording();
+                return;
+            }
+            
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ms-MY';
+            
+            recognition.onstart = () => {
+                isRecording = true;
+                document.getElementById('icon-mic').className = "fa-solid fa-microphone text-red-500 animate-pulse";
+                document.getElementById('text-mic').innerText = "Mendengar suara...";
+                speakText("Mula bercakap sekarang.", true);
+            };
+
+            recognition.onresult = (e) => {
+                const text = e.results[0][0].transcript;
+                document.getElementById('forum-input').value = text;
+                speakText("Merakam amalan: " + text, true);
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                document.getElementById('icon-mic').className = "fa-solid fa-microphone text-heroPink";
+                document.getElementById('text-mic').innerText = "Sumbang Suara (Inklusif)";
+            };
+
+            recognition.onerror = () => { runMockRecording(); };
+            
+            try { recognition.start(); } catch(err) { runMockRecording(); }
+        }
+
+        function runMockRecording() {
+            const mocks = [
+                "Saya menolong Raju memungut pemadam yang jatuh tadi pagi.",
+                "Saya hadir awal ke sekolah sebelum loceng perhimpunan berbunyi.",
+                "Saya menyiram pokok bunga di luar kelas dengan sukarela."
+            ];
+            const text = mocks[Math.floor(Math.random() * mocks.length)];
+            const mic = document.getElementById('icon-mic');
+            const txt = document.getElementById('text-mic');
+
+            mic.className = "fa-solid fa-microphone text-red-500 animate-pulse";
+            txt.innerText = "Merakam...";
+
+            setTimeout(() => {
+                document.getElementById('forum-input').value = text;
+                mic.className = "fa-solid fa-microphone text-heroPink";
+                txt.innerText = "Sumbang Suara (Inklusif)";
+                speakText("Rekod suara dikesan: " + text, true);
+            }, 2000);
+        }
+
+        function playMascotEncouragement() {
+            if (!userProfile) return;
+            const dialogues = MASCOT_DIALOGUES[userProfile.avatar];
+            const text = dialogues[Math.floor(Math.random() * dialogues.length)];
+            document.getElementById('mascot-dialogue').innerText = `"${text}"`;
+            speakText(text, true);
+        }
+
+        function updateLeaderboard() {
+            if (userProfile) {
+                // Check if user is in local leaderboardData
+                let userEntry = leaderboardData.find(e => e.name.toLowerCase() === userProfile.name.toLowerCase());
+                if (userEntry) {
+                    userEntry.score = userStars;
+                } else {
+                    leaderboardData.push({
+                        name: userProfile.name,
+                        score: userStars,
+                        classId: userProfile.classId,
+                        avatar: userProfile.avatar
+                    });
+                }
+            }
+            fetchLeaderboardData();
+        }
+
+        // --- 15. INITIALIZATION ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply size
+            document.getElementById('main-body').style.fontSize = `${currentTextSize}%`;
+            
+            if (highContrast) {
+                document.getElementById('main-body').classList.add('high-contrast');
+            }
+
+            if (audioEnabled) {
+                const status = document.getElementById('status-audio');
+                status.innerText = "ON";
+                status.className = "text-green-400 font-bold";
+            }
+
+            // Register global screen narrator clicks
+            document.body.addEventListener('click', (e) => {
+                if (!audioEnabled) return;
+                const button = e.target.closest('button, a, input, select, textarea');
+                if (button) {
+                    const txt = button.innerText || button.getAttribute('title') || button.placeholder || "butang";
+                    speakText("Butang " + txt);
+                }
+            });
+
+            // If registered, render profile. Else show modal
+            if (userProfile) {
+                renderProfileDetails();
+                updateLeaderboard();
+                switchTab('home');
+            } else {
+                document.getElementById('registration-section').classList.remove('hidden');
+                document.getElementById('content-home').classList.add('hidden');
+                speakText("Selamat datang. Sila daftar profil anda.", true);
+            }
+
+            renderEbookSlide();
+            renderForumPosts();
+            fetchLeaderboardData();
+
+            // Set static canvas fallback
+            const canvas = document.getElementById('video-canvas');
+            if (canvas) {
+                canvas.width = 640; canvas.height = 360;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#0b1329'; ctx.fillRect(0,0,640,360);
+                ctx.fillStyle = '#ffffff'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('Klik butang Main untuk tonton Misi Tindakan Wira', 320, 180);
+            }
+        });
+    </script>
+</body>
+</html>
